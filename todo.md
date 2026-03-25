@@ -1,0 +1,48 @@
+# AetherOne Temple – Project TODO
+
+## Database & Schema
+- [x] Create sessions table (stores analysis sessions with intention, GV, timestamp)
+- [x] Create rates table (stores individual rates with name, signature, energetic_value)
+- [x] Create ledger table (stores broadcast records with session_id, intention, GV, top_rate, planes_aligned)
+- [x] Generate and apply Drizzle migrations
+
+## Backend Procedures (tRPC)
+- [x] Implement hotbits rate generation service (24 rates with timing-based randomness)
+- [x] Implement analysis procedure (generate rates, calculate GV, sort by energetic value)
+- [x] Implement broadcast procedure (record transmission, update ledger)
+- [x] Implement ledger query procedure (fetch all records with pagination)
+- [x] Implement session history query procedure
+
+## Frontend UI & Components
+- [x] Design and implement sacred header/branding component
+- [x] Create intention input form with reverent styling
+- [x] Build analysis results display (24 rates grid + top 5 highlight)
+- [x] Implement General Vitality (GV) score display
+- [x] Create planes alignment visualization (6 sacred planes)
+- [x] Build broadcast transmission panel with duration input
+- [x] Implement real-time progress bar with countdown timer
+- [x] Create ledger/history view with formatted entries
+- [x] Add navigation between main views (Analysis, Broadcast, Ledger)
+
+## Styling & Design
+- [x] Set up global CSS variables (deep indigo, gold accents, purples)
+- [x] Configure Tailwind theme for sacred aesthetic
+- [x] Add Google Fonts (serif for headings, sans-serif for body)
+- [x] Implement subtle animations (breathing effects, glowing accents)
+- [x] Create sacred geometry borders and decorative elements
+- [x] Ensure responsive design for mobile and desktop
+
+## Testing & Refinement
+- [ ] Write vitest tests for rate generation logic
+- [ ] Write vitest tests for GV calculation
+- [ ] Write vitest tests for ledger recording
+- [ ] Test transmission progress tracking
+- [ ] Test ledger display and filtering
+- [ ] Cross-browser testing (Chrome, Firefox, Safari)
+- [ ] Mobile responsiveness testing
+
+## Deployment & Final
+- [ ] Create initial checkpoint
+- [ ] Verify all features working end-to-end
+- [ ] Document usage instructions
+- [ ] Final polish and refinement

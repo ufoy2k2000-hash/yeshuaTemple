@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, sessions, rates, ledger, InsertSession, InsertRate, InsertLedgerEntry } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,49 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Session queries
+export async function createSession(data: InsertSession) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(sessions).values(data);
+  return result;
+}
+
+export async function getSessionById(sessionId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(sessions).where(eq(sessions.id, sessionId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Rate queries
+export async function createRates(data: InsertRate[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(rates).values(data);
+}
+
+export async function getRatesBySessionId(sessionId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(rates).where(eq(rates.sessionId, sessionId));
+}
+
+// Ledger queries
+export async function createLedgerEntry(data: InsertLedgerEntry) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(ledger).values(data);
+}
+
+export async function getLedgerByUserId(userId: number, limit: number = 50) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(ledger).where(eq(ledger.userId, userId)).orderBy(desc(ledger.createdAt)).limit(limit);
+}
+
+export async function getAllLedger(limit: number = 100) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(ledger).orderBy(desc(ledger.createdAt)).limit(limit);
+}
