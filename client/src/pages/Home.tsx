@@ -36,9 +36,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full bg-black flex flex-col font-mono relative overflow-hidden">
-      {/* Red Dashed Portal Border */}
-      <div className="fixed inset-0 pointer-events-none z-50 border-4 border-dashed border-red-600" />
-
       {/* Content Layer */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-6">
         {!submitted ? (

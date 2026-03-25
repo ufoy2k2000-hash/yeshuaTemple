@@ -109,3 +109,4 @@
 - [x] Minimal instruction text below button
 - [x] Redesign results phase to match portal aesthetic
 - [x] Test portal interface on mobile and desktop (all 53 tests passing)
+- [x] Remove red dashed border for ultra-minimal aesthetic
