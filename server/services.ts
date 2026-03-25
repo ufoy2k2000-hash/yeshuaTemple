@@ -95,8 +95,8 @@ export class AnalysisService {
       rank: index + 1,
     }));
 
-    // Calculate General Vitality using Grand Formula
-    const generalVitality = calculateGeneralVitality(generatedRates);
+    // Calculate General Vitality - randomized for each session
+    const generalVitality = calculateGeneralVitality();
 
     // Get brain resonance data
     const brainResonance = GrandFormulaService.getBrainResonance(intention);

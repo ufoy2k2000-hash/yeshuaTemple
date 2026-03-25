@@ -70,3 +70,9 @@
 - [x] Map brain regions (hypothalamus, prefrontal cortex, amygdala, hippocampus) to rate parameters
 - [x] Test Grand Formula rate generation with various intentions (18 tests passing)
 - [x] Verify rates are meaningful and energetically coherent (all 37 tests passing)
+
+
+## Randomized General Vitality
+- [x] Make GV randomized (0-100) independent of rate values
+- [x] Keep rate generation deterministic (based on intention)
+- [x] Update tests to reflect randomized GV (all 37 tests passing)

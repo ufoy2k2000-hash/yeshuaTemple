@@ -120,27 +120,30 @@ describe("Grand Formula Rate Generation", () => {
   });
 
   describe("calculateGeneralVitality", () => {
-    it("should calculate GV as a number between 0-100", () => {
-      const rates = generateRatesFromGrandFormula("vitality");
-      const gv = calculateGeneralVitality(rates);
+    it("should generate randomized GV between 0-100", () => {
+      const gv = calculateGeneralVitality();
       expect(typeof gv).toBe("number");
       expect(gv).toBeGreaterThanOrEqual(0);
       expect(gv).toBeLessThanOrEqual(100);
     });
 
-    it("should calculate GV consistently for same rates", () => {
-      const rates = generateRatesFromGrandFormula("strength");
-      const gv1 = calculateGeneralVitality(rates);
-      const gv2 = calculateGeneralVitality(rates);
-      expect(gv1).toBe(gv2);
+    it("should generate different GV values on successive calls", () => {
+      const gv1 = calculateGeneralVitality();
+      const gv2 = calculateGeneralVitality();
+      const gv3 = calculateGeneralVitality();
+      const gv4 = calculateGeneralVitality();
+      const gv5 = calculateGeneralVitality();
+
+      const values = [gv1, gv2, gv3, gv4, gv5];
+      const unique = new Set(values).size;
+      expect(unique).toBeGreaterThan(1);
     });
 
-    it("should reflect average of energetic values", () => {
-      const rates = generateRatesFromGrandFormula("harmony");
-      const gv = calculateGeneralVitality(rates);
-      const average = rates.reduce((sum, r) => sum + r.energeticValue, 0) / rates.length;
-      const expected = Math.round((average / 1000) * 100);
-      expect(gv).toBe(expected);
+    it("should be independent of rate values", () => {
+      const gv1 = calculateGeneralVitality();
+      const gv2 = calculateGeneralVitality();
+      expect(gv1).toBeGreaterThanOrEqual(0);
+      expect(gv2).toBeGreaterThanOrEqual(0);
     });
   });
 

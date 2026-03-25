@@ -241,16 +241,14 @@ export function generateRatesFromGrandFormula(intention: string): Array<{
 }
 
 /**
- * Calculate General Vitality from all 24 rates
+ * Calculate General Vitality - randomized independent of rates
+ * GV represents the overall energetic resonance of the session
+ * Each analysis generates a fresh, unpredictable vitality score
  */
-export function calculateGeneralVitality(
-  rates: Array<{ energeticValue: number }>
-): number {
-  const sum = rates.reduce((acc, rate) => acc + rate.energeticValue, 0);
-  const average = sum / rates.length;
-
-  // GV is a normalized score 0-100
-  return Math.round((average / 1000) * 100);
+export function calculateGeneralVitality(): number {
+  // Randomized GV between 0-100
+  // This represents the spontaneous vitality of the moment
+  return Math.floor(Math.random() * 101);
 }
 
 /**
