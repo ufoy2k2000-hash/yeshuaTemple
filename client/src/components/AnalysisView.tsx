@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Zap } from "lucide-react";
 
 interface Rate {
   name: string;
@@ -25,53 +24,51 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
   const allRates = data.rates;
 
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="header-retro mb-8">
-        <h2 className="text-4xl text-primary mb-4 font-serif">ANALYSIS COMPLETE</h2>
-        <p className="text-lg text-muted-foreground italic">"{data.intention}"</p>
+    <div className="space-y-4">
+      {/* Analysis Header */}
+      <div className="border border-primary p-4">
+        <h2 className="text-sm font-bold mb-2 tracking-wider">ANALYSIS RESULTS</h2>
+        <p className="text-xs text-muted-foreground italic mb-3">"{data.intention}"</p>
+        <div className="text-xs font-mono space-y-1">
+          <div>SESSION: {data.sessionId}</div>
+          <div>TIMESTAMP: {new Date().toISOString()}</div>
+        </div>
       </div>
 
       {/* General Vitality */}
-      <div className="card-retro mb-8 text-center" style={{ animation: 'glow-pulse 3s ease-in-out infinite' }}>
-        <div className="flex items-center justify-center gap-4 mb-4">
-          <Zap className="w-12 h-12 text-accent" />
-          <div>
-            <p className="text-sm text-muted-foreground uppercase tracking-widest">General Vitality</p>
-            <p className="text-6xl font-bold text-primary">{data.generalVitality}</p>
-          </div>
-        </div>
-        <p className="text-muted-foreground">The signal has been measured and recorded</p>
+      <div className="border border-primary p-4 bg-muted">
+        <div className="text-xs font-bold tracking-wider mb-2">GENERAL VITALITY</div>
+        <div className="text-3xl font-bold font-mono">{data.generalVitality}</div>
+        <div className="text-xs text-muted-foreground mt-2">Signal measured and recorded</div>
       </div>
 
       {/* Top 5 Rates */}
-      <div className="card-retro mb-8">
-        <h3 className="text-2xl text-primary mb-6 font-serif">TOP 5 RESONATED RATES</h3>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+      <div className="border border-primary p-4">
+        <h3 className="text-xs font-bold tracking-wider mb-3">TOP 5 RESONATED RATES</h3>
+        <div className="grid grid-cols-5 gap-2 mb-4">
           {topFive.map((rate) => (
-            <div key={rate.rank} className="rate-card rate-top">
-              <div className="text-xs text-muted-foreground mb-2">#{rate.rank}</div>
-              <div className="font-bold text-primary mb-2">{rate.name}</div>
-              <div className="text-sm text-muted-foreground mb-3">SIG: {rate.signature}</div>
-              <div className="text-2xl font-bold text-accent">{rate.energeticValue}</div>
-              <div className="text-xs text-muted-foreground mt-2">EV</div>
+            <div key={rate.rank} className="border border-primary p-2 bg-background text-center">
+              <div className="text-xs font-bold text-primary mb-1">#{rate.rank}</div>
+              <div className="text-xs font-mono mb-1 truncate">{rate.name}</div>
+              <div className="text-xs text-muted-foreground mb-1">{rate.signature}</div>
+              <div className="text-sm font-bold">{rate.energeticValue}</div>
             </div>
           ))}
         </div>
-        <Button onClick={onBroadcast} className="btn-retro w-full">
+        <button onClick={onBroadcast} className="btn-retro w-full">
           BROADCAST TOP 5
-        </Button>
+        </button>
       </div>
 
       {/* All 24 Rates */}
-      <div className="card-retro">
-        <h3 className="text-2xl text-primary mb-6 font-serif">ALL 24 RESONANCES</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+      <div className="border border-primary p-4">
+        <h3 className="text-xs font-bold tracking-wider mb-3">ALL 24 RATES</h3>
+        <div className="grid grid-cols-6 gap-1">
           {allRates.map((rate) => (
-            <div key={rate.rank} className="rate-card">
-              <div className="text-xs text-muted-foreground mb-1">#{rate.rank}</div>
-              <div className="font-bold text-xs text-primary mb-1 truncate">{rate.name}</div>
-              <div className="text-lg font-bold text-accent">{rate.energeticValue}</div>
+            <div key={rate.rank} className="border border-primary p-1 bg-background text-center text-xs">
+              <div className="font-bold text-primary">#{rate.rank}</div>
+              <div className="text-xs truncate">{rate.name}</div>
+              <div className="font-bold">{rate.energeticValue}</div>
             </div>
           ))}
         </div>

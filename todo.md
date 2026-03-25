@@ -25,12 +25,16 @@
 - [x] Add navigation between main views (Analysis, Broadcast, Ledger)
 
 ## Styling & Design
-- [x] Set up global CSS variables (deep indigo, gold accents, purples)
-- [x] Configure Tailwind theme for sacred aesthetic
-- [x] Add Google Fonts (serif for headings, sans-serif for body)
-- [x] Implement subtle animations (breathing effects, glowing accents)
-- [x] Create sacred geometry borders and decorative elements
+- [x] Set up global CSS variables (minimal tech aesthetic - light/dark)
+- [x] Configure Tailwind theme for minimal tech aesthetic
+- [x] Add Google Fonts (monospace throughout)
+- [x] Implement scan line background effect
+- [x] Create clean borders and minimal decorative elements
 - [x] Ensure responsive design for mobile and desktop
+- [x] Redesign Home page with bottom navigation (HOME, ANALYZE, TX, SETUP)
+- [x] Redesign AnalysisView with minimal tech layout
+- [x] Redesign BroadcastView with minimal tech layout
+- [x] Redesign LedgerView with minimal tech layout
 
 ## Testing & Refinement
 - [ ] Write vitest tests for rate generation logic

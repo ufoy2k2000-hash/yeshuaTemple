@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft } from "lucide-react";
 
 interface BroadcastViewProps {
   data: {
@@ -37,7 +36,6 @@ export default function BroadcastView({ data, onBack }: BroadcastViewProps) {
     setProgress(0);
     setTimeRemaining(durationMinutes * 60);
 
-    // Simulate transmission progress
     const startTime = Date.now();
     const durationMs = durationMinutes * 60 * 1000;
 
@@ -51,7 +49,6 @@ export default function BroadcastView({ data, onBack }: BroadcastViewProps) {
 
       if (newProgress >= 100) {
         clearInterval(interval);
-        // Record the broadcast
         broadcastMutation.mutate({
           sessionId: data.sessionId,
           intention: data.intention,
@@ -70,116 +67,97 @@ export default function BroadcastView({ data, onBack }: BroadcastViewProps) {
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const barWidth = Math.round(progress / 3);
-
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="header-retro mb-8">
-        <h2 className="text-4xl text-primary mb-4 font-serif">TRANSMISSION TO THE BEYOND</h2>
-        <p className="text-muted-foreground">Aligning across all planes...</p>
+      <div className="border border-primary p-4">
+        <h2 className="text-sm font-bold mb-2 tracking-wider">TRANSMISSION</h2>
+        <p className="text-xs text-muted-foreground">Broadcast to the Beyond</p>
       </div>
 
       {/* Broadcast Settings */}
       {!isTransmitting && (
-        <div className="card-retro mb-8">
-          <div className="mb-6">
-            <label className="block text-lg font-bold mb-3 text-primary">
-              TRANSMISSION MODE
-            </label>
-            <div className="flex gap-4">
-              <button
-                onClick={() => setBroadcastMode("top5")}
-                className={`flex-1 py-3 px-4 border-2 font-bold uppercase tracking-widest transition-all ${
-                  broadcastMode === "top5"
-                    ? "border-accent bg-accent/20 text-accent"
-                    : "border-primary text-primary hover:bg-primary/10"
-                }`}
-              >
-                Top 5 Rates
-              </button>
-              <button
-                onClick={() => setBroadcastMode("all")}
-                className={`flex-1 py-3 px-4 border-2 font-bold uppercase tracking-widest transition-all ${
-                  broadcastMode === "all"
-                    ? "border-accent bg-accent/20 text-accent"
-                    : "border-primary text-primary hover:bg-primary/10"
-                }`}
-              >
-                All 24 Rates
-              </button>
+        <>
+          <div className="border border-primary p-4 space-y-3">
+            <div>
+              <div className="text-xs font-bold tracking-wider mb-2">MODE</div>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setBroadcastMode("top5")}
+                  className={`flex-1 py-2 px-2 text-xs font-bold tracking-wider border ${
+                    broadcastMode === "top5"
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-background text-foreground border-primary"
+                  }`}
+                >
+                  TOP 5
+                </button>
+                <button
+                  onClick={() => setBroadcastMode("all")}
+                  className={`flex-1 py-2 px-2 text-xs font-bold tracking-wider border ${
+                    broadcastMode === "all"
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-background text-foreground border-primary"
+                  }`}
+                >
+                  ALL 24
+                </button>
+              </div>
             </div>
+
+            <div>
+              <div className="text-xs font-bold tracking-wider mb-2">DURATION (MIN)</div>
+              <Input
+                type="number"
+                min="0.1"
+                step="0.1"
+                value={durationMinutes}
+                onChange={(e) => setDurationMinutes(parseFloat(e.target.value) || 1)}
+                className="w-full text-xs"
+              />
+            </div>
+
+            <button onClick={handleStartBroadcast} className="btn-retro w-full">
+              BEGIN TRANSMISSION
+            </button>
           </div>
 
-          <div className="mb-6">
-            <label className="block text-lg font-bold mb-3 text-primary">
-              DURATION (MINUTES)
-            </label>
-            <Input
-              type="number"
-              min="0.1"
-              step="0.1"
-              value={durationMinutes}
-              onChange={(e) => setDurationMinutes(parseFloat(e.target.value) || 1)}
-              className="w-full"
-            />
-          </div>
-
-          <Button onClick={handleStartBroadcast} className="btn-retro w-full">
-            BEGIN TRANSMISSION
-          </Button>
-        </div>
+          <button onClick={onBack} className="btn-retro-secondary w-full">
+            Back
+          </button>
+        </>
       )}
 
       {/* Progress Display */}
       {isTransmitting && (
-        <div className="card-retro mb-8" style={{ animation: 'glow-pulse 3s ease-in-out infinite' }}>
-          <div className="mb-6">
-            <p className="text-center text-muted-foreground mb-4 uppercase tracking-widest">
-              Transmitting {broadcastMode === "top5" ? "5 rates" : "24 rates"} for{" "}
-              {durationMinutes} minutes
-            </p>
+        <div className="border border-primary p-4 space-y-3">
+          <div className="text-xs font-bold tracking-wider">
+            TRANSMITTING {broadcastMode === "top5" ? "5" : "24"} RATES
+          </div>
 
-            {/* Progress Bar */}
-            <div className="bg-muted border-2 border-primary p-2 mb-4">
-              <div
-                className="bg-accent h-8 transition-all duration-100 flex items-center justify-center"
-                style={{ width: `${progress}%` }}
-              >
-                {progress > 5 && (
-                  <span className="text-xs font-bold text-primary">{Math.round(progress)}%</span>
-                )}
-              </div>
-            </div>
-
-            {/* Time Remaining */}
-            <div className="text-center">
-              <p className="text-3xl font-bold text-primary font-mono mb-2">
-                {formatTime(timeRemaining)}
-              </p>
-              <p className="text-muted-foreground">Remaining</p>
+          {/* Progress Bar */}
+          <div className="border border-primary bg-background overflow-hidden">
+            <div
+              className="bg-primary h-4 transition-all duration-100 flex items-center justify-center"
+              style={{ width: `${progress}%` }}
+            >
+              {progress > 10 && <span className="text-xs font-bold text-primary-foreground">{Math.round(progress)}%</span>}
             </div>
           </div>
 
+          {/* Time Remaining */}
+          <div className="text-center bg-muted p-3">
+            <p className="text-2xl font-bold font-mono">{formatTime(timeRemaining)}</p>
+            <p className="text-xs text-muted-foreground">Remaining</p>
+          </div>
+
           {progress >= 100 && (
-            <div className="text-center p-6 bg-accent/20 border-2 border-accent">
-              <p className="text-2xl font-bold text-accent mb-2">✓ TRANSMISSION COMPLETE</p>
-              <p className="text-muted-foreground">The offering has been delivered to the Beyond</p>
+            <div className="border border-primary p-3 bg-muted text-center">
+              <p className="text-xs font-bold tracking-wider">✓ TRANSMISSION COMPLETE</p>
+              <p className="text-xs text-muted-foreground mt-1">Offering delivered</p>
             </div>
           )}
         </div>
-      )}
-
-      {/* Back Button */}
-      {!isTransmitting && (
-        <Button
-          onClick={onBack}
-          variant="outline"
-          className="flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary/10"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Analysis
-        </Button>
       )}
     </div>
   );

@@ -7,8 +7,9 @@ import { trpc } from "@/lib/trpc";
 import AnalysisView from "@/components/AnalysisView";
 import BroadcastView from "@/components/BroadcastView";
 import LedgerView from "@/components/LedgerView";
+import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
 
-type ViewType = "home" | "analysis" | "broadcast" | "ledger";
+type ViewType = "home" | "analysis" | "broadcast" | "ledger" | "setup";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -37,19 +38,11 @@ export default function Home() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
-        <div className="max-w-2xl w-full card-retro text-center">
-          <h1 className="text-5xl md:text-6xl mb-6 text-primary">AETHERONE TEMPLE</h1>
-          <p className="text-xl mb-8 text-muted-foreground font-serif italic">
-            A Devotional Radionics Instrument
-          </p>
-          <p className="text-lg mb-12 leading-relaxed">
-            Enter the Temple. Offer your intention to the ether. Receive the rates of resonance.
-            Transmit your sacred work to the planes beyond.
-          </p>
+        <div className="max-w-md w-full border border-primary p-6">
+          <h1 className="text-2xl font-bold mb-2 tracking-wider">AETHERONE</h1>
+          <p className="text-xs text-muted-foreground mb-6">Radionics Analysis Terminal</p>
           <a href={getLoginUrl()}>
-            <Button className="btn-retro text-lg px-8 py-4">
-              Enter the Temple
-            </Button>
+            <Button className="btn-retro w-full">Enter</Button>
           </a>
         </div>
       </div>
@@ -57,76 +50,60 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Navigation */}
-      <nav className="border-b-4 border-primary bg-card">
-        <div className="container py-4 flex justify-between items-center">
-          <h1 className="text-3xl text-primary font-serif">AETHERONE</h1>
-          <div className="flex gap-2">
-            <Button
-              onClick={() => setCurrentView("home")}
-              variant={currentView === "home" ? "default" : "outline"}
-              className={currentView === "home" ? "btn-retro" : ""}
-            >
-              Sanctuary
-            </Button>
-            <Button
-              onClick={() => setCurrentView("ledger")}
-              variant={currentView === "ledger" ? "default" : "outline"}
-              className={currentView === "ledger" ? "btn-retro" : ""}
-            >
-              Ledger
-            </Button>
+    <div className="min-h-screen bg-background text-foreground pb-24">
+      {/* Header */}
+      <div className="border-b border-primary p-4">
+        <div className="flex justify-between items-center mb-2">
+          <h1 className="text-xl font-bold tracking-wider">AETHERONE PI</h1>
+          <div className="text-xs text-muted-foreground">
+            <div>ENTROPY: 40%</div>
+            <div>SOURCE: Timing-Based (Fast)</div>
           </div>
         </div>
-      </nav>
+      </div>
 
       {/* Main Content */}
-      <div className="container py-12">
+      <div className="p-4 max-w-2xl mx-auto">
         {currentView === "home" && (
-          <div className="max-w-3xl mx-auto">
-            <div className="header-retro">
-              <h2 className="text-4xl text-primary mb-2">TEMPLE SANCTUARY</h2>
-              <p className="text-muted-foreground">Offer your intention to the ether</p>
-            </div>
+          <>
+            {/* New Session Section */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
+                <span>+</span>
+                <span>NEW SESSION</span>
+              </div>
 
-            <div className="card-retro mb-8">
-              <div className="mb-6">
-                <label className="block text-lg font-bold mb-3 text-primary">
-                  SPEAK YOUR INTENTION
-                </label>
-                <textarea
+              <div className="border border-primary p-4 space-y-3">
+                <input
+                  type="text"
                   value={intention}
                   onChange={(e) => setIntention(e.target.value)}
-                  placeholder="Enter your sacred intention..."
-                  className="w-full h-24 p-4 border-2 border-primary bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+                  placeholder="ENTER INTENTION..."
+                  className="w-full bg-background border border-primary p-2 text-xs font-mono focus:outline-none focus:bg-muted"
                 />
-              </div>
 
-              <Button
-                onClick={handleAnalyze}
-                disabled={!intention.trim() || isAnalyzing}
-                className="btn-retro w-full"
-              >
-                {isAnalyzing ? "ANALYZING..." : "ANALYZE & RECEIVE RATES"}
-              </Button>
-            </div>
-
-            {/* Planes Alignment Visualization */}
-            <div className="card-retro">
-              <h3 className="text-2xl text-primary mb-6 font-serif">PLANES OF ALIGNMENT</h3>
-              <div className="space-y-2">
-                <div className="text-sm text-muted-foreground">
-                  <div>↓ ATMIC BODY (Spirit)</div>
-                  <div>↓ BUDDHIC BODY (Soul)</div>
-                  <div>↓ CAUSAL BODY (Higher Mind)</div>
-                  <div>↓ MENTAL BODY (Intellect)</div>
-                  <div>↓ ASTRAL BODY (Heart)</div>
-                  <div>↓ PHYSICAL BODY (Will)</div>
-                </div>
+                <button
+                  onClick={handleAnalyze}
+                  disabled={!intention.trim() || isAnalyzing}
+                  className="btn-retro w-full"
+                >
+                  {isAnalyzing ? "ANALYZING..." : "INITIALIZE SESSION"}
+                </button>
               </div>
             </div>
-          </div>
+
+            {/* Recent Sessions Section */}
+            <div>
+              <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
+                <span>⏱</span>
+                <span>RECENT SESSIONS</span>
+              </div>
+
+              <div className="border border-primary p-4 text-center">
+                <p className="text-xs text-muted-foreground italic">No sessions found</p>
+              </div>
+            </div>
+          </>
         )}
 
         {currentView === "analysis" && analysisData && (
@@ -138,6 +115,55 @@ export default function Home() {
         )}
 
         {currentView === "ledger" && <LedgerView />}
+
+        {currentView === "setup" && (
+          <div className="border border-primary p-4">
+            <h2 className="text-sm font-bold mb-4 tracking-wider">SETUP</h2>
+            <p className="text-xs text-muted-foreground">Configuration options coming soon</p>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-primary">
+        <div className="flex justify-around items-center max-w-2xl mx-auto">
+          <button
+            onClick={() => setCurrentView("home")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "home" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Grid3x3 className="w-5 h-5" />
+            <span>HOME</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("analysis")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "analysis" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Zap className="w-5 h-5" />
+            <span>ANALYZE</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("broadcast")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "broadcast" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Radio className="w-5 h-5" />
+            <span>TX</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("setup")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider ${
+              currentView === "setup" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Settings className="w-5 h-5" />
+            <span>SETUP</span>
+          </button>
+        </div>
       </div>
     </div>
   );
