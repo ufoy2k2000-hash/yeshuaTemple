@@ -1,125 +1,170 @@
 import { useState } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
+import AnalysisView from "@/components/AnalysisView";
+import BroadcastView from "@/components/BroadcastView";
+import LedgerView from "@/components/LedgerView";
+import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
+
+type ViewType = "home" | "analysis" | "broadcast" | "ledger" | "setup";
 
 export default function Home() {
+  const { user, isAuthenticated } = useAuth();
+  const [currentView, setCurrentView] = useState<ViewType>("home");
   const [intention, setIntention] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [vitality, setVitality] = useState<number | null>(null);
-  const [interpretation, setInterpretation] = useState<any>(null);
+  const [analysisData, setAnalysisData] = useState<any>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  const analyzeMutation = trpc.radionics.analyze.useMutation();
-  const numerologyQuery = trpc.radionics.interpretNumerology.useQuery(
-    { vitalityScore: vitality || 0 },
-    { enabled: vitality !== null }
-  );
+  const analyzeMutation = trpc.radionics.analyze.useMutation({
+    onSuccess: (data) => {
+      setAnalysisData(data);
+      setCurrentView("analysis");
+      setIsAnalyzing(false);
+    },
+    onError: () => {
+      setIsAnalyzing(false);
+    },
+  });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleAnalyze = async () => {
     if (!intention.trim()) return;
-
-    try {
-      const result = await analyzeMutation.mutateAsync({
-        intention: intention.trim(),
-      });
-
-      setVitality(result.generalVitality);
-      setSubmitted(true);
-    } catch (error) {
-      console.error("Analysis failed:", error);
-    }
+    setIsAnalyzing(true);
+    analyzeMutation.mutate({ intention });
   };
 
-  // Show interpretation when numerology data loads
-  if (vitality !== null && numerologyQuery.data && !interpretation) {
-    setInterpretation(numerologyQuery.data);
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
+        <div className="max-w-md w-full border border-primary p-6">
+          <h1 className="text-2xl font-bold mb-2 tracking-wider">AETHERONE</h1>
+          <p className="text-xs text-muted-foreground mb-6">Radionics Analysis Terminal</p>
+          <a href={getLoginUrl()}>
+            <Button className="btn-retro w-full">Enter</Button>
+          </a>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen w-full bg-black flex flex-col font-mono relative overflow-hidden">
-      {/* Content Layer */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-6">
-        {!submitted ? (
-          // Portal Entry Phase
-          <div className="w-full max-w-md text-center space-y-8">
-            {/* Branding */}
-            <div className="space-y-2">
-              <h1 className="text-5xl font-black tracking-tighter text-white">
-                AETHERONE
-              </h1>
-              <p className="text-sm tracking-widest text-purple-400 uppercase">
-                The Void
-              </p>
-            </div>
-
-            {/* Instructions */}
-            <div className="text-xs text-gray-400 space-y-2">
-              <p>State your sacred intention to enter the transmission.</p>
-            </div>
-
-            {/* Input Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                value={intention}
-                onChange={(e) => setIntention(e.target.value)}
-                placeholder="Enter intention..."
-                className="w-full bg-black bg-opacity-50 border border-purple-500 p-4 font-mono text-sm text-purple-100 placeholder-purple-600 focus:outline-none focus:border-purple-300 focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 text-center"
-                autoFocus
-              />
-
-              <button
-                type="submit"
-                disabled={analyzeMutation.isPending || !intention.trim()}
-                className="w-full bg-white text-black font-bold py-3 px-6 rounded-full hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed tracking-widest text-sm transition-all duration-300 flex items-center justify-center gap-2"
-              >
-                <span>▶</span>
-                <span>ENTER THE VOID</span>
-              </button>
-            </form>
+    <div className="min-h-screen bg-background text-foreground pb-24">
+      {/* Header */}
+      <div className="border-b border-primary p-4">
+        <div className="flex justify-between items-center mb-2">
+          <h1 className="text-xl font-bold tracking-wider">AETHERONE PI</h1>
+          <div className="text-xs text-muted-foreground">
+            <div>ENTROPY: 40%</div>
+            <div>SOURCE: Timing-Based (Fast)</div>
           </div>
-        ) : vitality !== null && interpretation ? (
-          // Portal Results Phase
-          <div className="w-full max-w-2xl text-center space-y-8">
-            {/* Vitality Display */}
-            <div className="space-y-4">
-              <p className="text-xs font-bold tracking-widest text-purple-400 uppercase">
-                Vitality Resonance
-              </p>
-              <div className="text-9xl font-black text-white leading-none">
-                {vitality}
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="p-4 max-w-2xl mx-auto">
+        {currentView === "home" && (
+          <>
+            {/* New Session Section */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
+                <span>+</span>
+                <span>NEW SESSION</span>
+              </div>
+
+              <div className="border border-primary p-4 space-y-3">
+                <input
+                  type="text"
+                  value={intention}
+                  onChange={(e) => setIntention(e.target.value)}
+                  placeholder="ENTER INTENTION..."
+                  className="w-full bg-background border border-primary p-2 text-xs font-mono focus:outline-none focus:bg-muted"
+                />
+
+                <button
+                  onClick={handleAnalyze}
+                  disabled={!intention.trim() || isAnalyzing}
+                  className="btn-retro w-full"
+                >
+                  {isAnalyzing ? "ANALYZING..." : "INITIALIZE SESSION"}
+                </button>
               </div>
             </div>
 
-            {/* Numerological Interpretation */}
-            <div className="border border-purple-500 bg-black bg-opacity-60 backdrop-blur-sm p-8 space-y-4">
-              <h2 className="text-2xl font-bold tracking-wider text-purple-300">
-                {interpretation.meaning}
-              </h2>
-              <p className="text-sm leading-relaxed text-purple-100 font-mono">
-                {interpretation.spiritualSignificance}
-              </p>
-            </div>
+            {/* Recent Sessions Section */}
+            <div>
+              <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
+                <span>⏱</span>
+                <span>RECENT SESSIONS</span>
+              </div>
 
-            {/* Reset Button */}
-            <button
-              onClick={() => {
-                setIntention("");
-                setSubmitted(false);
-                setVitality(null);
-                setInterpretation(null);
-              }}
-              className="w-full bg-white text-black font-bold py-3 px-6 rounded-full hover:bg-gray-200 tracking-widest text-sm transition-all duration-300"
-            >
-              NEW TRANSMISSION
-            </button>
+              <div className="border border-primary p-4 text-center">
+                <p className="text-xs text-muted-foreground italic">No sessions found</p>
+              </div>
+            </div>
+          </>
+        )}
+
+        {currentView === "analysis" && analysisData && (
+          <AnalysisView data={analysisData} onBroadcast={() => setCurrentView("broadcast")} />
+        )}
+
+        {currentView === "broadcast" && analysisData && (
+          <BroadcastView data={analysisData} onBack={() => setCurrentView("analysis")} />
+        )}
+
+        {currentView === "ledger" && <LedgerView />}
+
+        {currentView === "setup" && (
+          <div className="border border-primary p-4">
+            <h2 className="text-sm font-bold mb-4 tracking-wider">SETUP</h2>
+            <p className="text-xs text-muted-foreground">Configuration options coming soon</p>
           </div>
-        ) : null}
+        )}
       </div>
 
-      {/* Footer */}
-      <footer className="relative z-10 text-center py-4 text-xs text-gray-500 tracking-widest">
-        POWERED BY GRAND FORMULA | OPEN SOURCE
-      </footer>
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-primary">
+        <div className="flex justify-around items-center max-w-2xl mx-auto">
+          <button
+            onClick={() => setCurrentView("home")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "home" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Grid3x3 className="w-5 h-5" />
+            <span>HOME</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("analysis")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "analysis" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Zap className="w-5 h-5" />
+            <span>ANALYZE</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("broadcast")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "broadcast" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Radio className="w-5 h-5" />
+            <span>TX</span>
+          </button>
+          <button
+            onClick={() => setCurrentView("setup")}
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider ${
+              currentView === "setup" ? "bg-primary text-primary-foreground" : ""
+            }`}
+          >
+            <Settings className="w-5 h-5" />
+            <span>SETUP</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
