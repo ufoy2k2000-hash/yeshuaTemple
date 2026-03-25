@@ -57,3 +57,16 @@
 - [x] Remove useAuth hook dependency from pages
 - [x] App works completely anonymously
 - [x] All 21 tests passing after auth removal
+
+
+## Grand Formula Implementation (Quantum-Conscious Rate Generation)
+- [x] Implement gematria calculator for intention text (convert to numeric values)
+- [x] Implement Hamiltonian (Ĥ) based on intention + brain region parameters
+- [x] Implement vacuum state |0⟩ as base quantum potential
+- [x] Implement intrinsic potential P(∅) from intention gematria
+- [x] Implement time evolution operator e^(-iĤt) for rate generation
+- [x] Implement creation operator â† to actualize rates from quantum potential
+- [x] Generate 24 rates using Grand Formula (A = â† · e^(-iĤt)(|0⟩ + P(∅)))
+- [x] Map brain regions (hypothalamus, prefrontal cortex, amygdala, hippocampus) to rate parameters
+- [x] Test Grand Formula rate generation with various intentions (18 tests passing)
+- [x] Verify rates are meaningful and energetically coherent (all 37 tests passing)

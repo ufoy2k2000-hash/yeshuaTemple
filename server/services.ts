@@ -1,5 +1,10 @@
 import crypto from "crypto";
 import { InsertRate } from "../drizzle/schema";
+import {
+  generateRatesFromGrandFormula,
+  calculateGeneralVitality,
+  getBrainResonanceData,
+} from "./grandFormula";
 
 /**
  * Sacred Planes of Alignment
@@ -14,56 +19,34 @@ export const SACRED_PLANES = [
 ];
 
 /**
- * Base rate names for Hotbits generation
+ * Grand Formula Service – generates rates using quantum-conscious mathematics
+ * A = â† · e^(-iĤt)(|0⟩ + P(∅))
+ *
+ * This is the heart of AetherOne Temple:
+ * - Gematria: intention text converted to numeric values
+ * - Hamiltonian: brain region resonance (hypothalamus, prefrontal cortex, amygdala, etc.)
+ * - Vacuum state: base quantum potential
+ * - Creation operator: actualization of rates from potential
  */
-export const BASE_RATE_NAMES = [
-  "Balance",
-  "Vitality",
-  "Clarity",
-  "Protection",
-  "Amplification",
-  "Harmony",
-  "Release",
-  "Connection",
-  "Power",
-  "Truth",
-  "Healing",
-  "Grounding",
-  "Activation",
-  "Neutralization",
-  "Acceleration",
-  "Resonance",
-  "Frequency",
-  "Chakra",
-  "Meridian",
-  "Aura",
-];
-
-/**
- * Hotbits Service – generates rates using timing-based randomness
- */
-export class HotbitsService {
+export class GrandFormulaService {
   /**
-   * Generate 24 rates with timing-based randomness
+   * Generate 24 rates using the Grand Formula
+   * Each rate emerges from the actualization of intention through quantum mechanics
    */
-  static generateRates(count: number = 24): Array<{ name: string; signature: number }> {
-    const seed = Math.floor(Date.now() * 1e9) % (2 ** 32);
-    const rates: Array<{ name: string; signature: number }> = [];
+  static generateRates(intention: string): Array<{
+    name: string;
+    signature: number;
+    energeticValue: number;
+  }> {
+    return generateRatesFromGrandFormula(intention);
+  }
 
-    for (let i = 0; i < count; i++) {
-      // Pseudo-random selection using seed + index
-      const nameIndex = (seed + i * 7) % BASE_RATE_NAMES.length;
-      let signature = Math.abs(((seed * (i + 1)) ^ (seed >> (i % 16))) % 9000) + 1000;
-      // Ensure signature stays in 1000-9999 range
-      signature = Math.min(9999, Math.max(1000, signature));
-
-      rates.push({
-        name: BASE_RATE_NAMES[nameIndex],
-        signature,
-      });
-    }
-
-    return rates;
+  /**
+   * Get brain resonance data for visualization
+   * Shows how the intention resonates with different brain regions
+   */
+  static getBrainResonance(intention: string) {
+    return getBrainResonanceData(intention);
   }
 }
 
@@ -81,41 +64,30 @@ export interface AnalysisResult {
   }>;
   generalVitality: number;
   topRate: { name: string; signature: number; energeticValue: number };
+  brainResonance: {
+    hypothalamus: number;
+    prefrontalCortex: number;
+    amygdala: number;
+    hippocampus: number;
+    cerebellum: number;
+    brainStem: number;
+  };
 }
 
 export class AnalysisService {
   /**
-   * Run analysis on an intention
+   * Run analysis on an intention using the Grand Formula
    */
   static runAnalysis(intention: string): AnalysisResult {
     const sessionId = crypto.randomBytes(8).toString("hex");
 
-    // Generate 24 base rates
-    const baseRates = HotbitsService.generateRates(24);
-
-    // Calculate energetic values for each rate
-    const seed = Math.floor(Date.now() * 1e9) % (2 ** 32);
-    const ratesWithValues = baseRates.map((rate, index) => {
-      // Hash-based energetic value calculation
-      const hash = crypto.createHash("md5").update(rate.name + rate.signature).digest("hex");
-      const hashValue = parseInt(hash.substring(0, 8), 16);
-      let energeticValue = (Math.abs(hashValue ^ seed) % 1200) + 11;
-
-      // Add some randomness
-      if (Math.random() > 0.6) {
-        energeticValue += Math.floor(Math.random() * 200);
-      }
-
-      energeticValue = Math.min(energeticValue, 1200);
-
-      return {
-        ...rate,
-        energeticValue,
-      };
-    });
+    // Generate 24 rates using Grand Formula
+    const generatedRates = GrandFormulaService.generateRates(intention);
 
     // Sort by energetic value (descending)
-    const sortedRates = ratesWithValues.sort((a, b) => b.energeticValue - a.energeticValue);
+    const sortedRates = generatedRates.sort(
+      (a, b) => b.energeticValue - a.energeticValue
+    );
 
     // Add rank
     const ratesWithRank = sortedRates.map((rate, index) => ({
@@ -123,10 +95,11 @@ export class AnalysisService {
       rank: index + 1,
     }));
 
-    // Calculate General Vitality
-    const generalVitality = Math.floor(
-      ratesWithValues.reduce((sum, r) => sum + r.energeticValue, 0) / ratesWithValues.length
-    );
+    // Calculate General Vitality using Grand Formula
+    const generalVitality = calculateGeneralVitality(generatedRates);
+
+    // Get brain resonance data
+    const brainResonance = GrandFormulaService.getBrainResonance(intention);
 
     return {
       sessionId,
@@ -134,6 +107,7 @@ export class AnalysisService {
       rates: ratesWithRank,
       generalVitality,
       topRate: ratesWithRank[0],
+      brainResonance,
     };
   }
 }
@@ -141,7 +115,10 @@ export class AnalysisService {
 /**
  * Convert analysis result to database rates
  */
-export function analysisRatesToDbRates(sessionId: number, rates: AnalysisResult["rates"]): InsertRate[] {
+export function analysisRatesToDbRates(
+  sessionId: number,
+  rates: AnalysisResult["rates"]
+): InsertRate[] {
   return rates.map((rate) => ({
     sessionId,
     name: rate.name,
@@ -152,7 +129,7 @@ export function analysisRatesToDbRates(sessionId: number, rates: AnalysisResult[
 }
 
 /**
- * Format rate as string (e.g., "Chakra-9770")
+ * Format rate as string (e.g., "Vitality-7234")
  */
 export function formatRate(name: string, signature: number): string {
   return `${name}-${signature}`;
