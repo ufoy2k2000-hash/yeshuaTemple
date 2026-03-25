@@ -98,3 +98,14 @@
 - [x] Enhance results phase with animated energy visualization
 - [x] Add particle effects and glowing accents
 - [x] Test animations across browsers and devices (all 53 tests passing)
+
+
+## Portal Aesthetic Redesign (Clean & Minimal)
+- [x] Add red dashed border around viewport (glitch effect)
+- [x] Simplify Home page to centered portal layout
+- [x] Remove cosmic background animation (keep dark background)
+- [x] Center branding "AETHERONE" with subtitle "THE VOID"
+- [x] Single prominent call-to-action button ("ENTER THE VOID")
+- [x] Minimal instruction text below button
+- [x] Redesign results phase to match portal aesthetic
+- [x] Test portal interface on mobile and desktop (all 53 tests passing)
