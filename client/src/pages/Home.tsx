@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { getLoginUrl } from "@/const";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
@@ -12,7 +10,6 @@ import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
 type ViewType = "home" | "analysis" | "broadcast" | "ledger" | "setup";
 
 export default function Home() {
-  const { user, isAuthenticated } = useAuth();
   const [currentView, setCurrentView] = useState<ViewType>("home");
   const [intention, setIntention] = useState("");
   const [analysisData, setAnalysisData] = useState<any>(null);
@@ -34,20 +31,6 @@ export default function Home() {
     setIsAnalyzing(true);
     analyzeMutation.mutate({ intention });
   };
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
-        <div className="max-w-md w-full border border-primary p-6">
-          <h1 className="text-2xl font-bold mb-2 tracking-wider">AETHERONE</h1>
-          <p className="text-xs text-muted-foreground mb-6">Radionics Analysis Terminal</p>
-          <a href={getLoginUrl()}>
-            <Button className="btn-retro w-full">Enter</Button>
-          </a>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-24">
@@ -119,7 +102,11 @@ export default function Home() {
         {currentView === "setup" && (
           <div className="border border-primary p-4">
             <h2 className="text-sm font-bold mb-4 tracking-wider">SETUP</h2>
-            <p className="text-xs text-muted-foreground">Configuration options coming soon</p>
+            <div className="text-xs text-muted-foreground space-y-2">
+              <p>AETHERONE PI – Radionics Analysis Terminal</p>
+              <p>Free and open-source software for the community</p>
+              <p>Funded by arts and education</p>
+            </div>
           </div>
         )}
       </div>

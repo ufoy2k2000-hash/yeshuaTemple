@@ -50,3 +50,10 @@
 - [ ] Verify all features working end-to-end
 - [ ] Document usage instructions
 - [ ] Final polish and refinement
+
+## Remove Authentication (Make Completely Open)
+- [x] Remove login screen and OAuth flow
+- [x] Make Home page the default landing (no auth check)
+- [x] Remove useAuth hook dependency from pages
+- [x] App works completely anonymously
+- [x] All 21 tests passing after auth removal
