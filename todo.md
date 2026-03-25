@@ -76,3 +76,14 @@
 - [x] Make GV randomized (0-100) independent of rate values
 - [x] Keep rate generation deterministic (based on intention)
 - [x] Update tests to reflect randomized GV (all 37 tests passing)
+
+
+## Single-Page Redesign (Vitality + Numerology)
+- [x] Create numerology interpreter service (convert vitality number to spiritual meaning)
+- [x] Rebuild Home page as single-page flow: intention input → vitality display
+- [x] Style vitality number to take up massive space (hero typography)
+- [x] Add numerological interpretation beneath vitality (smaller text, spiritual meaning)
+- [x] Remove bottom navigation (HOME, ANALYZE, TX, SETUP)
+- [x] Remove AnalysisView, BroadcastView, LedgerView components
+- [x] Simplify App.tsx to show only Home page
+- [x] Test single-page flow end-to-end (53 tests passing, including 16 numerology tests)
