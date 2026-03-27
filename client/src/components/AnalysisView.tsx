@@ -53,7 +53,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
   return (
     <div className="space-y-4">
       {/* General Vitality - Python Dict */}
-      <div className="border border-primary p-4 bg-muted python-code">
+      <div className="p-4 python-code">
         <div className="text-xs mb-2"><span className="py-comment"># Transmission Analysis Results</span></div>
         <div className="text-sm font-mono">
           <span className="py-keyword">vitality</span> <span className="py-operator">=</span> <span className="py-number glow-number">{data.generalVitality}</span>
@@ -61,7 +61,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
       </div>
 
       {/* Top 5 Rates - Python List */}
-      <div className="border border-primary p-4 python-code">
+      <div className="p-4 python-code">
         <div className="text-xs mb-2"><span className="py-comment"># Top 5 Resonated Rates</span></div>
         <div className="text-xs font-mono mb-3">
           <div><span className="py-keyword">top_rates</span> <span className="py-operator">=</span> [</div>
@@ -78,7 +78,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
       </div>
 
       {/* All 24 Rates - Python List */}
-      <div className="border border-primary p-4 python-code">
+      <div className="p-4 python-code">
         <div className="text-xs mb-2"><span className="py-comment"># All 24 Transmission Rates</span></div>
         <div className="text-xs font-mono mb-3">
           <div><span className="py-keyword">all_rates</span> <span className="py-operator">=</span> [</div>

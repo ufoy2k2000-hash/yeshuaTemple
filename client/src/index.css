@@ -248,17 +248,13 @@
     }
   }
   
-  /* Retro terminal components */
+  /* Retro terminal components - NO BORDERS */
   .card-retro {
-    background-color: #0A0A0A;
-    border-color: #00FF00;
-    border-width: 1px;
+    background-color: transparent;
     padding: 1rem;
-    box-shadow: 0 0 10px #00FF0030;
   }
   
   .header-retro {
-    border-bottom: 1px solid #00FF00;
     padding: 1rem 0;
     margin-bottom: 1rem;
     text-align: center;
@@ -267,9 +263,7 @@
   }
   
   .rate-card {
-    background-color: #000000;
-    border-color: #00FF00;
-    border-width: 1px;
+    background-color: transparent;
     padding: 0.5rem;
     text-align: center;
     transition: all 0.2s;
@@ -277,14 +271,12 @@
   }
   
   .rate-card:hover {
-    background-color: #003300;
+    background-color: transparent;
     box-shadow: 0 0 10px #00FF00;
   }
   
   .rate-top {
-    background-color: #000000;
-    border-color: #00FF00;
-    border-width: 1px;
+    background-color: transparent;
   }
   
   .btn-retro {
@@ -294,18 +286,18 @@
     letter-spacing: 0.1em;
     font-size: 0.75rem;
     font-family: 'IBM Plex Mono', monospace;
-    background-color: #00FF00;
-    color: #000000;
-    border-color: #00FF00;
-    border-width: 1px;
+    background-color: transparent;
+    color: #00FF00;
     transition: all 0.1s;
     box-shadow: 0 0 5px #00FF00;
+    text-shadow: 0 0 5px #00FF00;
   }
   
   .btn-retro:hover {
-    background-color: #00FF00;
-    color: #000000;
+    background-color: transparent;
+    color: #00FF00;
     box-shadow: 0 0 15px #00FF00, 0 0 30px #00FF0080;
+    text-shadow: 0 0 15px #00FF00;
   }
   
   .btn-retro-secondary {
@@ -315,25 +307,25 @@
     letter-spacing: 0.1em;
     font-size: 0.75rem;
     font-family: 'IBM Plex Mono', monospace;
-    background-color: #000000;
+    background-color: transparent;
     color: #00FF00;
-    border-color: #00FF00;
-    border-width: 1px;
     transition: all 0.1s;
     box-shadow: 0 0 5px #00FF0040;
+    text-shadow: 0 0 5px #00FF0040;
   }
   
   .btn-retro-secondary:hover {
-    background-color: #003300;
+    background-color: transparent;
     color: #00FF00;
     box-shadow: 0 0 15px #00FF00;
+    text-shadow: 0 0 15px #00FF00;
   }
   
-  /* Input styling */
+  /* Input styling - NO BORDERS */
   input, textarea, select {
-    background-color: #0A0A0A !important;
+    background-color: transparent !important;
     color: #00FF00 !important;
-    border-color: #00FF00 !important;
+    border: none !important;
     text-shadow: 0 0 5px #00FF0040;
   }
   
@@ -375,10 +367,10 @@
     color: #00FF00;
   }
   
-  /* Python code block styling */
+  /* Python code block styling - NO BORDER */
   .python-code {
-    background-color: #000000;
-    border: 1px solid #00FF00;
+    background-color: transparent;
+    border: none;
     border-radius: 0;
     padding: 1rem;
     font-family: 'IBM Plex Mono', monospace;

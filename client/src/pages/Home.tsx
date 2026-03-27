@@ -68,7 +68,7 @@ export default function Home() {
         intention={analysisData?.intention}
       />
       {/* Header - Python Script Style */}
-      <div className="border-b border-primary p-4 python-code">
+      <div className="p-4 python-code">
         <div className="text-xs mb-2">
           <div><span className="py-comment"># AetherOne Radionics Terminal</span></div>
           <div><span className="py-comment"># Timing-Based Analysis System</span></div>
@@ -93,14 +93,14 @@ export default function Home() {
                 <span className="py-keyword">def</span> <span className="py-function">new_session</span>():
               </div>
 
-              <div className="border border-primary p-4 space-y-3 python-code">
+              <div className="p-4 space-y-3 python-code">
                 <div className="text-xs mb-2"><span className="py-comment"># Define transmission intention</span></div>
                 <input
                   type="text"
                   value={intention}
                   onChange={(e) => setIntention(e.target.value)}
                   placeholder="intention = input('ENTER INTENTION...')"
-                  className="w-full bg-background border border-primary p-2 text-xs font-mono focus:outline-none focus:bg-muted"
+                  className="w-full bg-background p-2 text-xs font-mono focus:outline-none"
                 />
 
                 <button
@@ -120,7 +120,7 @@ export default function Home() {
                 <span>RECENT SESSIONS</span>
               </div>
 
-              <div className="border border-primary p-4 text-center">
+              <div className="p-4 text-center">
                 <p className="text-xs text-muted-foreground italic">No sessions found</p>
               </div>
             </div>

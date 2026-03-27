@@ -150,3 +150,12 @@
 - [x] Update buttons to look like Python function calls
 - [x] Add Python syntax highlighting to all text elements
 - [ ] Test Python script appearance on mobile and desktop
+
+
+## Clean Terminal Aesthetic - Remove All Borders
+- [x] Remove all border classes from CSS (.card-retro, .rate-card, .rate-top, .python-code)
+- [x] Remove stroke/border from Home page components
+- [x] Remove stroke/border from AnalysisView components
+- [x] Keep text glowing effects but no boxes
+- [x] Maintain spacing and readability without borders
+- [ ] Test clean terminal look on mobile and desktop
