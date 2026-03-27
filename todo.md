@@ -124,3 +124,16 @@
 - [x] Include haptic feedback pulse on startup
 - [x] Ensure tone plays only once per session (using useRef)
 - [ ] Test startup tone on mobile and desktop
+
+
+## Retro Terminal Aesthetic Redesign
+- [x] Invert color scheme: dark background (#000 or very dark), light text (#00FF00 or cyan)
+- [x] Update CSS variables for terminal theme (dark bg, glowing text)
+- [x] Add text-shadow glow effects to vitality numbers (soft green/cyan glow)
+- [x] Add text-shadow glow effects to all rate numbers
+- [x] Update borders to match terminal style (thin, bright lines)
+- [x] Add subtle scan line effect overlay
+- [x] Update button styling for retro terminal buttons
+- [x] Update input fields for terminal appearance
+- [x] Ensure all text has proper contrast and glow
+- [ ] Test on mobile and desktop for readability

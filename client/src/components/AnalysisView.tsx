@@ -55,7 +55,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
       {/* General Vitality */}
       <div className="border border-primary p-4 bg-muted">
         <div className="text-xs font-bold tracking-wider mb-2">GENERAL VITALITY</div>
-        <div className="text-3xl font-bold font-mono">{data.generalVitality}</div>
+        <div className="text-3xl font-bold font-mono glow-number">{data.generalVitality}</div>
       </div>
 
       {/* Top 5 Rates */}
@@ -64,7 +64,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
         <div className="grid grid-cols-5 gap-2 mb-4">
           {topFive.map((rate) => (
             <div key={rate.rank} className="border border-primary p-2 bg-background text-center">
-              <div className="text-sm font-bold">{rate.energeticValue}</div>
+              <div className="text-xs font-bold text-center glow-number">{rate.energeticValue}</div>
             </div>
           ))}
         </div>
@@ -79,7 +79,7 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
         <div className="grid grid-cols-6 gap-1">
           {allRates.map((rate) => (
             <div key={rate.rank} className="border border-primary p-1 bg-background text-center text-xs">
-              <div className="font-bold">{rate.energeticValue}</div>
+              <div className="font-bold glow-number">{rate.energeticValue}</div>
             </div>
           ))}
         </div>
