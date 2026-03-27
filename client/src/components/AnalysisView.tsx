@@ -1,4 +1,8 @@
 import { Button } from "@/components/ui/button";
+import { Copy, Download } from "lucide-react";
+import { copyToClipboard, downloadTicket } from "@/lib/ticketUtils";
+import TicketMasterBot from "./TicketMasterBot";
+import { useState } from "react";
 
 interface Rate {
   name: string;
@@ -22,6 +26,29 @@ interface AnalysisViewProps {
 export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
   const topFive = data.rates.slice(0, 5);
   const allRates = data.rates;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    const success = await copyToClipboard({
+      vitality: data.generalVitality,
+      topRates: topFive.map((r) => r.energeticValue),
+      allRates: allRates.map((r) => r.energeticValue),
+      intention: data.intention,
+    });
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const handleDownload = () => {
+    downloadTicket({
+      vitality: data.generalVitality,
+      topRates: topFive.map((r) => r.energeticValue),
+      allRates: allRates.map((r) => r.energeticValue),
+      intention: data.intention,
+    });
+  };
 
   return (
     <div className="space-y-4">
@@ -57,6 +84,32 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
           ))}
         </div>
       </div>
+
+      {/* Copy & Download Buttons */}
+      <div className="flex gap-2">
+        <button
+          onClick={handleCopy}
+          className="btn-retro flex-1 flex items-center justify-center gap-2"
+        >
+          <Copy size={16} />
+          {copied ? "COPIED" : "COPY ALL"}
+        </button>
+        <button
+          onClick={handleDownload}
+          className="btn-retro flex-1 flex items-center justify-center gap-2"
+        >
+          <Download size={16} />
+          DOWNLOAD
+        </button>
+      </div>
+
+      {/* TicketMaster Bot */}
+      <TicketMasterBot
+        vitality={data.generalVitality}
+        topRates={topFive.map((r) => r.energeticValue)}
+        allRates={allRates.map((r) => r.energeticValue)}
+        intention={data.intention}
+      />
     </div>
   );
 }

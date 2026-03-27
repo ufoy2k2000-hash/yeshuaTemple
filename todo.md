@@ -64,3 +64,19 @@
 - [x] Remove #1, #2, #3 labels from TOP 5 RESONATED RATES (show only energetic values)
 - [x] Remove rank labels from ALL 24 RATES (show only energetic values)
 - [x] Test updated ANALYZE page (all 22 tests passing)
+
+
+## Copy/Paste & Ticket Download Features
+- [x] Add "Copy All Numbers" button to ANALYZE page
+- [x] Create ticket download function (generate formatted transmission ticket)
+- [x] Format ticket with vitality, top 5 rates, all 24 rates
+- [x] Allow download as .txt file
+- [x] Test copy/paste and download functionality
+
+## TicketMaster Bot Chat
+- [x] Create floating chat icon 💬 (small button in corner)
+- [x] Build TicketMaster bot component with chat interface
+- [x] Integrate LLM for bot responses (explain rates, answer questions)
+- [x] Bot can reference current transmission data
+- [x] Add minimize/maximize chat functionality
+- [ ] Test bot responses and user interactions
