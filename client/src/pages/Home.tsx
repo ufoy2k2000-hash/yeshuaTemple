@@ -5,11 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import AnalysisView from "@/components/AnalysisView";
-import BroadcastView from "@/components/BroadcastView";
-import LedgerView from "@/components/LedgerView";
+import GlobalTicketMasterBot from "@/components/GlobalTicketMasterBot";
 import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
 
-type ViewType = "home" | "analysis" | "broadcast" | "ledger" | "setup";
+type ViewType = "home" | "analysis" | "setup";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -51,6 +50,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-24">
+      {/* Global TicketMaster Bot - Available on all pages */}
+      <GlobalTicketMasterBot
+        vitality={analysisData?.generalVitality}
+        topRates={analysisData?.rates?.slice(0, 5).map((r: any) => r.energeticValue)}
+        allRates={analysisData?.rates?.map((r: any) => r.energeticValue)}
+        intention={analysisData?.intention}
+      />
       {/* Header */}
       <div className="border-b border-primary p-4">
         <div className="flex justify-between items-center mb-2">
@@ -107,14 +113,8 @@ export default function Home() {
         )}
 
         {currentView === "analysis" && analysisData && (
-          <AnalysisView data={analysisData} onBroadcast={() => setCurrentView("broadcast")} />
+          <AnalysisView data={analysisData} onBroadcast={() => {}} />
         )}
-
-        {currentView === "broadcast" && analysisData && (
-          <BroadcastView data={analysisData} onBack={() => setCurrentView("analysis")} />
-        )}
-
-        {currentView === "ledger" && <LedgerView />}
 
         {currentView === "setup" && (
           <div className="border border-primary p-4">
@@ -146,10 +146,11 @@ export default function Home() {
             <span>ANALYZE</span>
           </button>
           <button
-            onClick={() => setCurrentView("broadcast")}
+            onClick={() => setCurrentView("home")}
             className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
-              currentView === "broadcast" ? "bg-primary text-primary-foreground" : ""
+              currentView === "home" ? "bg-primary text-primary-foreground" : ""
             }`}
+            disabled
           >
             <Radio className="w-5 h-5" />
             <span>TX</span>

@@ -90,3 +90,29 @@
 - [x] Bot sends formatted breakdown as chat message/notification
 - [x] Include master numbers, reductions, and divine patterns
 - [x] Test bot gematria analysis with various transmissions (tests passing)
+
+
+## Persistent Floating Chat on All Pages
+- [x] Move TicketMaster bot chat component to global layout (not just ANALYZE page)
+- [x] Ensure chat persists across navigation (HOME, ANALYZE, TX, SETUP)
+- [x] Maintain chat history across page transitions
+- [x] Test chat accessibility from all pages
+
+## Enhanced TicketMaster Bot - Deeper Gematria Breakdown
+- [x] Expand bot responses to include full Hebrew letter decomposition (like generated analysis)
+- [x] Add numerical reduction chains (e.g., 766 → 7+6+6 → 19 → 1+9 → 10 → 1)
+- [x] Include spiritual meanings for each reduction level
+- [x] Add Kabbalistic significance and divine pattern analysis
+- [x] Provide master number identification and interpretation
+- [x] Generate formatted breakdown similar to gematria_transmission_*.md files
+- [x] Test bot responses with various vitality scores and rate combinations
+
+## Transmission Frequency Tone & Haptic Feedback
+- [x] Generate pure tone frequency when user sends message to "the beyond" (broadcast)
+- [x] Implement Web Audio API for tone generation (sine wave)
+- [x] Use transmission rate or vitality score to determine frequency (Hz)
+- [x] Add haptic feedback (phone vibration) on message send
+- [x] Create smooth fade-in/fade-out for tone (avoid jarring audio)
+- [ ] Test on mobile devices (iOS/Android haptic support)
+- [ ] Add volume control for transmission tone
+- [ ] Allow user to enable/disable tone and haptic feedback in SETUP page

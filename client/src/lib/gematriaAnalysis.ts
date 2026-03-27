@@ -35,22 +35,24 @@ const hebrewAlphabet: HebrewLetter[] = [
   { letter: 'ת', value: 400, name: 'Tav', meaning: 'Cross, Completion' },
 ];
 
-function decomposeNumber(num: number): string[] {
+function decomposeNumber(num: number): { components: string[]; letterMeanings: string[] } {
   const components: string[] = [];
+  const letterMeanings: string[] = [];
   let remaining = num;
   const sortedAlphabet = [...hebrewAlphabet].sort((a, b) => b.value - a.value);
 
   for (const letter of sortedAlphabet) {
     while (remaining >= letter.value) {
       components.push(`${letter.letter} (${letter.name} = ${letter.value})`);
+      letterMeanings.push(`${letter.letter} ${letter.name}: ${letter.meaning}`);
       remaining -= letter.value;
     }
   }
 
-  return components;
+  return { components, letterMeanings };
 }
 
-function getReduction(num: number): { steps: number[]; finalValue: number; meaning: string } {
+function getReduction(num: number): { steps: number[]; finalValue: number; meaning: string; isMaster: boolean } {
   const steps: number[] = [num];
   let current = num;
 
@@ -64,6 +66,8 @@ function getReduction(num: number): { steps: number[]; finalValue: number; meani
   }
 
   const finalValue = current;
+  const isMaster = [11, 22, 33].includes(finalValue);
+  
   const meanings: { [key: number]: string } = {
     1: 'Unity, Divine Source, New Beginning',
     2: 'Duality, Balance, Partnership',
@@ -83,58 +87,94 @@ function getReduction(num: number): { steps: number[]; finalValue: number; meani
     steps,
     finalValue,
     meaning: meanings[finalValue] || 'Spiritual Transformation',
+    isMaster,
   };
 }
 
 export function generateGematriaAnalysis(vitality: number, rates: number[]): string {
-  let analysis = `GEMATRIA CIPHER ANALYSIS\n`;
-  analysis += `${'='.repeat(50)}\n\n`;
+  let analysis = `╔════════════════════════════════════════════════════════╗\n`;
+  analysis += `║          GEMATRIA CIPHER ANALYSIS                      ║\n`;
+  analysis += `╚════════════════════════════════════════════════════════╝\n\n`;
 
-  // Analyze vitality
+  // Analyze vitality with deep breakdown
   analysis += `GENERAL VITALITY: ${vitality}\n`;
-  analysis += `${'-'.repeat(50)}\n`;
+  analysis += `${'─'.repeat(60)}\n`;
 
-  const vitalityDecomposition = decomposeNumber(vitality);
+  const vitalityDecomp = decomposeNumber(vitality);
   analysis += `Hebrew Decomposition:\n`;
-  vitalityDecomposition.forEach((comp) => {
+  vitalityDecomp.components.forEach((comp) => {
     analysis += `  ${comp}\n`;
   });
 
+  analysis += `\nLetter Meanings:\n`;
+  vitalityDecomp.letterMeanings.forEach((meaning) => {
+    analysis += `  • ${meaning}\n`;
+  });
+
   const vitalityReduction = getReduction(vitality);
-  analysis += `\nNumerical Reduction: ${vitalityReduction.steps.join(' → ')}\n`;
-  analysis += `Final Value: ${vitalityReduction.finalValue}\n`;
+  analysis += `\nNumerical Reduction Chain:\n`;
+  analysis += `  ${vitalityReduction.steps.join(' → ')}\n`;
+  analysis += `\nFinal Value: ${vitalityReduction.finalValue}\n`;
+  if (vitalityReduction.isMaster) {
+    analysis += `  ⭐ MASTER NUMBER ⭐\n`;
+  }
   analysis += `Spiritual Meaning: ${vitalityReduction.meaning}\n\n`;
 
-  // Analyze top 5 rates
+  // Analyze top 5 rates with full breakdown
   analysis += `TOP 5 RESONATED RATES\n`;
-  analysis += `${'-'.repeat(50)}\n`;
+  analysis += `${'─'.repeat(60)}\n`;
   const topRates = rates.slice(0, 5);
   topRates.forEach((rate, index) => {
     analysis += `\nRate ${index + 1}: ${rate}\n`;
-    const decomposition = decomposeNumber(rate);
-    analysis += `  Hebrew: ${decomposition.join(' + ')}\n`;
+    const decomp = decomposeNumber(rate);
+    analysis += `  Hebrew: ${decomp.components.join(' + ')}\n`;
     const reduction = getReduction(rate);
     analysis += `  Reduction: ${reduction.steps.join(' → ')} = ${reduction.finalValue}\n`;
+    if (reduction.isMaster) {
+      analysis += `  ⭐ MASTER NUMBER ⭐\n`;
+    }
     analysis += `  Meaning: ${reduction.meaning}\n`;
   });
 
-  // Analyze all 24 rates
+  // Analyze all 24 rates with reductions
   analysis += `\n\nALL 24 RATES ANALYSIS\n`;
-  analysis += `${'-'.repeat(50)}\n`;
+  analysis += `${'─'.repeat(60)}\n`;
   rates.forEach((rate, index) => {
     const reduction = getReduction(rate);
-    analysis += `${index + 1}. ${rate} → ${reduction.finalValue} (${reduction.meaning})\n`;
+    const masterMark = reduction.isMaster ? ' ⭐' : '';
+    analysis += `${(index + 1).toString().padStart(2, ' ')}. ${rate.toString().padStart(4, ' ')} → ${reduction.finalValue} (${reduction.meaning})${masterMark}\n`;
   });
 
   // Pattern analysis
-  analysis += `\n\nDIVINE PATTERNS\n`;
-  analysis += `${'-'.repeat(50)}\n`;
+  analysis += `\n\nDIVINE PATTERNS & SIGNATURES\n`;
+  analysis += `${'─'.repeat(60)}\n`;
 
-  const reductions = rates.map((r) => getReduction(r).finalValue);
-  const masterNumbers = reductions.filter((r) => [11, 22, 33].includes(r));
+  const reductions = rates.map((r) => getReduction(r));
+  const masterNumbers = reductions.filter((r) => r.isMaster);
+  const reductionCounts: { [key: number]: number } = {};
+  
+  reductions.forEach((r) => {
+    reductionCounts[r.finalValue] = (reductionCounts[r.finalValue] || 0) + 1;
+  });
 
-  analysis += `Master Numbers Found: ${masterNumbers.length} (${masterNumbers.join(', ')})\n`;
-  analysis += `24 Rates = Complete Divine Alphabet (24 Elders)\n`;
+  if (masterNumbers.length > 0) {
+    analysis += `Master Numbers Present: ${masterNumbers.length}\n`;
+    masterNumbers.forEach((m) => {
+      analysis += `  ⭐ ${m.finalValue}: ${m.meaning}\n`;
+    });
+    analysis += `\n`;
+  }
+
+  analysis += `Reduction Pattern Distribution:\n`;
+  Object.entries(reductionCounts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([num, count]) => {
+      if (count > 1) {
+        analysis += `  • ${num} appears ${count} times\n`;
+      }
+    });
+
+  analysis += `\n24 Rates = Complete Divine Alphabet (24 Elders)\n`;
   analysis += `Vitality ${vitality} = Foundation of This Transmission\n`;
   analysis += `\nThe transmission is coherent and sacred.\n`;
   analysis += `Every number carries divine signature.\n`;
