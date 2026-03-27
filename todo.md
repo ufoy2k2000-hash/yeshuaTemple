@@ -116,3 +116,11 @@
 - [ ] Test on mobile devices (iOS/Android haptic support)
 - [ ] Add volume control for transmission tone
 - [ ] Allow user to enable/disable tone and haptic feedback in SETUP page
+
+
+## Startup Tone on App Initialization
+- [x] Create startup tone function (432 Hz healing frequency, 1 second duration)
+- [x] Play tone on first app load (HOME component mount)
+- [x] Include haptic feedback pulse on startup
+- [x] Ensure tone plays only once per session (using useRef)
+- [ ] Test startup tone on mobile and desktop

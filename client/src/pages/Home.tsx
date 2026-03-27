@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { Button } from "@/components/ui/button";
@@ -6,7 +5,9 @@ import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import AnalysisView from "@/components/AnalysisView";
 import GlobalTicketMasterBot from "@/components/GlobalTicketMasterBot";
+import { playStartupTone } from "@/lib/transmissionAudio";
 import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 type ViewType = "home" | "analysis" | "setup";
 
@@ -16,6 +17,15 @@ export default function Home() {
   const [intention, setIntention] = useState("");
   const [analysisData, setAnalysisData] = useState<any>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const startupTonePlayedRef = useRef(false);
+
+  // Play startup tone on first authenticated load
+  useEffect(() => {
+    if (isAuthenticated && !startupTonePlayedRef.current) {
+      startupTonePlayedRef.current = true;
+      playStartupTone();
+    }
+  }, [isAuthenticated]);
 
   const analyzeMutation = trpc.radionics.analyze.useMutation({
     onSuccess: (data) => {

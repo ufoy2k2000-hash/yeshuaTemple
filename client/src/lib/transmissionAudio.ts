@@ -164,3 +164,23 @@ export function stopAudio(): void {
     console.error('Error stopping audio:', error);
   }
 }
+
+/**
+ * Play startup tone (432 Hz healing frequency)
+ * Signals app initialization with welcoming frequency
+ */
+export async function playStartupTone(): Promise<void> {
+  try {
+    // 432 Hz is known as the "healing frequency"
+    await playTransmissionTone({
+      frequency: 432,
+      duration: 1000, // 1 second
+      volume: 0.25,
+    });
+
+    // Haptic feedback pulse on startup
+    triggerHapticFeedback([100, 50, 100]);
+  } catch (error) {
+    console.error('Error playing startup tone:', error);
+  }
+}
