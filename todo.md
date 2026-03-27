@@ -159,3 +159,14 @@
 - [x] Keep text glowing effects but no boxes
 - [x] Maintain spacing and readability without borders
 - [ ] Test clean terminal look on mobile and desktop
+
+
+## Navigation Icons Only - No Boxes
+- [x] Convert HOME button to icon only (green #00FF00)
+- [x] Convert ANALYZE button to icon only (purple/magenta #FF00FF)
+- [x] Convert SETUP button to icon only (cyan #00FFFF)
+- [x] Remove all stroke boxes from navigation buttons
+- [x] Remove text labels from navigation buttons
+- [x] Add hover glow effects to navigation icons
+- [x] Remove any remaining border classes from entire page
+- [ ] Test icon-only navigation on mobile and desktop
