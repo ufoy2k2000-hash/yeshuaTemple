@@ -1,19 +1,34 @@
-import { useState, useEffect, useRef } from "react";
-import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import AnalysisView from "@/components/AnalysisView";
 import GlobalTicketMasterBot from "@/components/GlobalTicketMasterBot";
 import { playStartupTone } from "@/lib/transmissionAudio";
+import { Grid3x3, Zap, Radio, Settings } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+type ViewType = "home" | "analysis" | "setup";
 
 export default function Home() {
-  const [currentView, setCurrentView] = useState<"home" | "analysis" | "setup">("home");
+  const { user, isAuthenticated } = useAuth();
+  const [currentView, setCurrentView] = useState<ViewType>("home");
   const [intention, setIntention] = useState("");
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisData, setAnalysisData] = useState<any>(null);
-  const startupTonePlayed = useRef(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const startupTonePlayedRef = useRef(false);
+
+  // Play startup tone on first authenticated load
+  useEffect(() => {
+    if (isAuthenticated && !startupTonePlayedRef.current) {
+      startupTonePlayedRef.current = true;
+      playStartupTone();
+    }
+  }, [isAuthenticated]);
 
   const analyzeMutation = trpc.radionics.analyze.useMutation({
-    onSuccess: (data: any) => {
+    onSuccess: (data) => {
       setAnalysisData(data);
       setCurrentView("analysis");
       setIsAnalyzing(false);
@@ -23,18 +38,25 @@ export default function Home() {
     },
   });
 
-  useEffect(() => {
-    if (!startupTonePlayed.current) {
-      startupTonePlayed.current = true;
-      playStartupTone();
-    }
-  }, []);
-
   const handleAnalyze = async () => {
     if (!intention.trim()) return;
     setIsAnalyzing(true);
     analyzeMutation.mutate({ intention });
   };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-4">
+        <div className="max-w-md w-full border border-primary p-6">
+          <h1 className="text-2xl font-bold mb-2 tracking-wider">AETHERONE</h1>
+          <p className="text-xs text-muted-foreground mb-6">Radionics Analysis Terminal</p>
+          <a href={getLoginUrl()}>
+            <Button className="btn-retro w-full">Enter</Button>
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-24">
@@ -45,19 +67,14 @@ export default function Home() {
         allRates={analysisData?.rates?.map((r: any) => r.energeticValue)}
         intention={analysisData?.intention}
       />
-      {/* Header - Python Script Style */}
-      <div className="p-4 python-code">
-        <div className="text-xs mb-2">
-          <div><span className="py-comment"># AetherOne Radionics Terminal</span></div>
-          <div><span className="py-comment"># Timing-Based Analysis System</span></div>
-        </div>
-        <div className="text-xl font-bold tracking-wider">
-          <span className="py-keyword">class</span> <span className="py-class">AetherOne</span>:
-        </div>
-        <div className="text-xs text-muted-foreground ml-4 mt-2">
-          <div><span className="py-string">"""Radionics Analysis Terminal"""</span></div>
-          <div><span className="py-keyword">entropy</span> = <span className="py-number">40</span>%</div>
-          <div><span className="py-keyword">source</span> = <span className="py-string">"Timing-Based (Fast)"</span></div>
+      {/* Header */}
+      <div className="border-b border-primary p-4">
+        <div className="flex justify-between items-center mb-2">
+          <h1 className="text-xl font-bold tracking-wider">AETHERONE PI</h1>
+          <div className="text-xs text-muted-foreground">
+            <div>ENTROPY: 40%</div>
+            <div>SOURCE: Timing-Based (Fast)</div>
+          </div>
         </div>
       </div>
 
@@ -65,20 +82,20 @@ export default function Home() {
       <div className="p-4 max-w-2xl mx-auto">
         {currentView === "home" && (
           <>
-            {/* New Session Section - Python Function */}
+            {/* New Session Section */}
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
-                <span className="py-keyword">def</span> <span className="py-function">new_session</span>():
+                <span>+</span>
+                <span>NEW SESSION</span>
               </div>
 
-              <div className="p-4 space-y-3 python-code">
-                <div className="text-xs mb-2"><span className="py-comment"># Define transmission intention</span></div>
+              <div className="border border-primary p-4 space-y-3">
                 <input
                   type="text"
                   value={intention}
                   onChange={(e) => setIntention(e.target.value)}
-                  placeholder="intention = input('ENTER INTENTION...')"
-                  className="w-full bg-background p-2 text-xs font-mono focus:outline-none"
+                  placeholder="ENTER INTENTION..."
+                  className="w-full bg-background border border-primary p-2 text-xs font-mono focus:outline-none focus:bg-muted"
                 />
 
                 <button
@@ -86,7 +103,7 @@ export default function Home() {
                   disabled={!intention.trim() || isAnalyzing}
                   className="btn-retro w-full"
                 >
-                  {isAnalyzing ? <><span className="py-function">analyze</span>(<span className="py-string">intention</span>)...</> : <><span className="py-function">analyze</span>(<span className="py-string">intention</span>)</> }
+                  {isAnalyzing ? "ANALYZING..." : "INITIALIZE SESSION"}
                 </button>
               </div>
             </div>
@@ -98,7 +115,7 @@ export default function Home() {
                 <span>RECENT SESSIONS</span>
               </div>
 
-              <div className="p-4 text-center">
+              <div className="border border-primary p-4 text-center">
                 <p className="text-xs text-muted-foreground italic">No sessions found</p>
               </div>
             </div>
@@ -110,45 +127,52 @@ export default function Home() {
         )}
 
         {currentView === "setup" && (
-          <div className="p-4">
+          <div className="border border-primary p-4">
             <h2 className="text-sm font-bold mb-4 tracking-wider">SETUP</h2>
             <p className="text-xs text-muted-foreground">Configuration options coming soon</p>
           </div>
         )}
       </div>
 
-      {/* Bottom Navigation - Icons Only */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background">
-        <div className="flex justify-around items-center max-w-2xl mx-auto nav-bar">
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-primary">
+        <div className="flex justify-around items-center max-w-2xl mx-auto">
           <button
             onClick={() => setCurrentView("home")}
-            className="nav-icon nav-icon-home"
-            title="Home"
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "home" ? "bg-primary text-primary-foreground" : ""
+            }`}
           >
-            <Grid3x3 className="w-6 h-6" />
+            <Grid3x3 className="w-5 h-5" />
+            <span>HOME</span>
           </button>
           <button
             onClick={() => setCurrentView("analysis")}
-            className="nav-icon nav-icon-analyze"
-            title="Analyze"
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "analysis" ? "bg-primary text-primary-foreground" : ""
+            }`}
           >
-            <Zap className="w-6 h-6" />
+            <Zap className="w-5 h-5" />
+            <span>ANALYZE</span>
           </button>
           <button
             onClick={() => setCurrentView("home")}
-            className="nav-icon nav-icon-home"
-            title="TX"
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider border-r border-primary ${
+              currentView === "home" ? "bg-primary text-primary-foreground" : ""
+            }`}
             disabled
-            style={{ opacity: 0.5, cursor: 'not-allowed' }}
           >
-            <Radio className="w-6 h-6" />
+            <Radio className="w-5 h-5" />
+            <span>TX</span>
           </button>
           <button
             onClick={() => setCurrentView("setup")}
-            className="nav-icon nav-icon-setup"
-            title="Setup"
+            className={`flex-1 flex flex-col items-center justify-center py-4 gap-1 text-xs font-bold tracking-wider ${
+              currentView === "setup" ? "bg-primary text-primary-foreground" : ""
+            }`}
           >
-            <Settings className="w-6 h-6" />
+            <Settings className="w-5 h-5" />
+            <span>SETUP</span>
           </button>
         </div>
       </div>

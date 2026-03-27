@@ -52,44 +52,36 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
 
   return (
     <div className="space-y-4">
-      {/* General Vitality - Python Dict */}
-      <div className="p-4 python-code">
-        <div className="text-xs mb-2"><span className="py-comment"># Transmission Analysis Results</span></div>
-        <div className="text-sm font-mono">
-          <span className="py-keyword">vitality</span> <span className="py-operator">=</span> <span className="py-number glow-number">{data.generalVitality}</span>
-        </div>
+      {/* General Vitality */}
+      <div className="border border-primary p-4 bg-muted">
+        <div className="text-xs font-bold tracking-wider mb-2">GENERAL VITALITY</div>
+        <div className="text-3xl font-bold font-mono">{data.generalVitality}</div>
       </div>
 
-      {/* Top 5 Rates - Python List */}
-      <div className="p-4 python-code">
-        <div className="text-xs mb-2"><span className="py-comment"># Top 5 Resonated Rates</span></div>
-        <div className="text-xs font-mono mb-3">
-          <div><span className="py-keyword">top_rates</span> <span className="py-operator">=</span> [</div>
-          {topFive.map((rate, idx) => (
-            <div key={rate.rank} className="ml-4">
-              <span className="py-number glow-number">{rate.energeticValue}</span>{idx < topFive.length - 1 ? ',' : ''}
+      {/* Top 5 Rates */}
+      <div className="border border-primary p-4">
+        <h3 className="text-xs font-bold tracking-wider mb-3">TOP 5 RESONATED RATES</h3>
+        <div className="grid grid-cols-5 gap-2 mb-4">
+          {topFive.map((rate) => (
+            <div key={rate.rank} className="border border-primary p-2 bg-background text-center">
+              <div className="text-sm font-bold">{rate.energeticValue}</div>
             </div>
           ))}
-          <div>]</div>
         </div>
         <button onClick={onBroadcast} className="btn-retro w-full">
-          <span className="py-function">broadcast</span>(<span className="py-string">top_rates</span>)
+          BROADCAST TOP 5
         </button>
       </div>
 
-      {/* All 24 Rates - Python List */}
-      <div className="p-4 python-code">
-        <div className="text-xs mb-2"><span className="py-comment"># All 24 Transmission Rates</span></div>
-        <div className="text-xs font-mono mb-3">
-          <div><span className="py-keyword">all_rates</span> <span className="py-operator">=</span> [</div>
-          <div className="ml-4 grid grid-cols-6 gap-1">
-            {allRates.map((rate, idx) => (
-              <div key={rate.rank}>
-                <span className="py-number glow-number">{rate.energeticValue}</span>{idx < allRates.length - 1 ? ',' : ''}
-              </div>
-            ))}
-          </div>
-          <div>]</div>
+      {/* All 24 Rates */}
+      <div className="border border-primary p-4">
+        <h3 className="text-xs font-bold tracking-wider mb-3">ALL 24 RATES</h3>
+        <div className="grid grid-cols-6 gap-1">
+          {allRates.map((rate) => (
+            <div key={rate.rank} className="border border-primary p-1 bg-background text-center text-xs">
+              <div className="font-bold">{rate.energeticValue}</div>
+            </div>
+          ))}
         </div>
       </div>
 

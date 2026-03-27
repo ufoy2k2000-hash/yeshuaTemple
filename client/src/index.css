@@ -1,3 +1,4 @@
+@import "tailwindcss";
 @import "tw-animate-css";
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;600&display=swap');
 
@@ -43,77 +44,77 @@
 }
 
 :root {
-  /* Retro Terminal Aesthetic - Dark background with glowing cyan/green text */
-  --primary: #00FF00; /* Bright green */
-  --primary-foreground: #000000; /* Black */
-  --sidebar-primary: #00FF00;
-  --sidebar-primary-foreground: #000000;
-  --chart-1: #00FF00;
-  --chart-2: #00FFFF;
-  --chart-3: #00FF88;
-  --chart-4: #88FF00;
-  --chart-5: #FFFF00;
+  /* Minimal Tech Aesthetic - Light gray/white with black text */
+  --primary: oklch(0.2 0 0); /* Black */
+  --primary-foreground: oklch(0.95 0 0); /* White */
+  --sidebar-primary: oklch(0.2 0 0);
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --chart-1: oklch(0.2 0 0);
+  --chart-2: oklch(0.3 0 0);
+  --chart-3: oklch(0.4 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.6 0 0);
   --radius: 0rem;
-  /* Dark background with bright glowing text */
-  --background: #000000;
-  --foreground: #00FF00;
-  --card: #0A0A0A;
-  --card-foreground: #00FF00;
-  --popover: #0A0A0A;
-  --popover-foreground: #00FF00;
-  --secondary: #00FFFF;
-  --secondary-foreground: #000000;
-  --muted: #003300;
-  --muted-foreground: #00AA00;
-  --accent: #00FFFF;
-  --accent-foreground: #000000;
-  --destructive: #FF0000;
-  --destructive-foreground: #000000;
-  --border: #00FF00;
-  --input: #0A0A0A;
-  --ring: #00FF00;
-  --sidebar: #000000;
-  --sidebar-foreground: #00FF00;
-  --sidebar-accent: #00FFFF;
-  --sidebar-accent-foreground: #000000;
-  --sidebar-border: #00FF00;
-  --sidebar-ring: #00FF00;
+  /* Light background with dark foreground */
+  --background: oklch(0.95 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.92 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(0.92 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.3 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.7 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.8 0 0);
+  --input: oklch(0.95 0 0);
+  --ring: oklch(0.2 0 0);
+  --sidebar: oklch(0.95 0 0);
+  --sidebar-foreground: oklch(0.2 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.8 0 0);
+  --sidebar-ring: oklch(0.2 0 0);
 }
 
 .dark {
-  /* Dark mode - retro terminal */
-  --primary: #00FF00;
-  --primary-foreground: #000000;
-  --sidebar-primary: #00FF00;
-  --sidebar-primary-foreground: #000000;
-  --background: #000000;
-  --foreground: #00FF00;
-  --card: #0A0A0A;
-  --card-foreground: #00FF00;
-  --popover: #0A0A0A;
-  --popover-foreground: #00FF00;
-  --secondary: #00FFFF;
-  --secondary-foreground: #000000;
-  --muted: #003300;
-  --muted-foreground: #00AA00;
-  --accent: #00FFFF;
-  --accent-foreground: #000000;
-  --destructive: #FF0000;
-  --destructive-foreground: #000000;
-  --border: #00FF00;
-  --input: #0A0A0A;
-  --ring: #00FF00;
-  --chart-1: #00FF00;
-  --chart-2: #00FFFF;
-  --chart-3: #00FF88;
-  --chart-4: #88FF00;
-  --chart-5: #FFFF00;
-  --sidebar: #000000;
-  --sidebar-foreground: #00FF00;
-  --sidebar-accent: #00FFFF;
-  --sidebar-accent-foreground: #000000;
-  --sidebar-border: #00FF00;
-  --sidebar-ring: #00FF00;
+  /* Dark mode - same light aesthetic */
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.2 0 0);
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --background: oklch(0.95 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.92 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(0.92 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.3 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.7 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.8 0 0);
+  --input: oklch(0.95 0 0);
+  --ring: oklch(0.2 0 0);
+  --chart-1: oklch(0.2 0 0);
+  --chart-2: oklch(0.3 0 0);
+  --chart-3: oklch(0.4 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.6 0 0);
+  --sidebar: oklch(0.95 0 0);
+  --sidebar-foreground: oklch(0.2 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.8 0 0);
+  --sidebar-ring: oklch(0.2 0 0);
 }
 
 @layer base {
@@ -123,14 +124,11 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'IBM Plex Mono', monospace;
-    background-color: #000000;
-    color: #00FF00;
-    /* Retro scan lines effect */
     background-image: 
       repeating-linear-gradient(
         0deg,
-        rgba(0, 255, 0, 0.03) 0px,
-        rgba(0, 255, 0, 0.03) 1px,
+        oklch(0.2 0 0 / 0.08) 0px,
+        oklch(0.2 0 0 / 0.08) 1px,
         transparent 1px,
         transparent 2px
       );
@@ -139,64 +137,29 @@
     font-family: 'IBM Plex Mono', monospace;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color: #00FF00;
-    text-shadow: 0 0 10px #00FF00, 0 0 20px #00FF0080;
   }
-  
-  /* Glowing number styles */
-  .glow-number {
-    color: #00FF00;
-    text-shadow: 
-      0 0 5px #00FF00,
-      0 0 10px #00FF00,
-      0 0 20px #00FF0080,
-      0 0 40px #00FF0040;
-    font-weight: 600;
-  }
-  
-  .glow-number-cyan {
-    color: #00FFFF;
-    text-shadow: 
-      0 0 5px #00FFFF,
-      0 0 10px #00FFFF,
-      0 0 20px #00FFFF80,
-      0 0 40px #00FFFF40;
-    font-weight: 600;
-  }
-  
   /* Minimal tech decorative elements */
   .sacred-border {
     @apply border border-primary;
-    border-color: #00FF00;
   }
   .sacred-glow {
-    box-shadow: 0 0 10px #00FF00, 0 0 20px #00FF0040;
+    box-shadow: none;
   }
   .sacred-glow-strong {
-    box-shadow: 0 0 20px #00FF00, 0 0 40px #00FF0080;
+    box-shadow: none;
   }
-  
   /* Animations */
   @keyframes glow-pulse {
     0%, 100% {
-      text-shadow: 
-        0 0 5px #00FF00,
-        0 0 10px #00FF00,
-        0 0 20px #00FF0080,
-        0 0 40px #00FF0040;
+      box-shadow: 0 0 20px oklch(0.65 0.2 45 / 0.2), 0 0 40px oklch(0.6 0.18 30 / 0.1);
     }
     50% {
-      text-shadow: 
-        0 0 10px #00FF00,
-        0 0 20px #00FF00,
-        0 0 40px #00FF00,
-        0 0 60px #00FF0080;
+      box-shadow: 0 0 30px oklch(0.65 0.2 45 / 0.4), 0 0 60px oklch(0.6 0.18 30 / 0.2);
     }
   }
   .animate-glow-pulse {
-    animation: glow-pulse 2s ease-in-out infinite;
+    animation: glow-pulse 3s ease-in-out infinite;
   }
-  
   @keyframes breathing {
     0%, 100% {
       opacity: 1;
@@ -208,7 +171,6 @@
   .animate-breathing {
     animation: breathing 4s ease-in-out infinite;
   }
-  
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -247,201 +209,42 @@
       max-width: 1280px;
     }
   }
-  
-  /* Retro terminal components - NO BORDERS */
+  /* Minimal tech components */
   .card-retro {
-    background-color: transparent;
-    padding: 1rem;
+    @apply bg-card border border-primary p-4;
   }
-  
   .header-retro {
-    padding: 1rem 0;
-    margin-bottom: 1rem;
-    text-align: center;
-    color: #00FF00;
-    text-shadow: 0 0 10px #00FF00;
+    @apply border-b border-primary py-4 mb-4 text-center;
   }
-  
   .rate-card {
-    background-color: transparent;
-    padding: 0.5rem;
-    text-align: center;
-    transition: all 0.2s;
-    color: #00FF00;
+    @apply bg-background p-2 border border-primary;
+    @apply text-center;
+    @apply transition-all duration-200;
   }
-  
   .rate-card:hover {
-    background-color: transparent;
-    box-shadow: 0 0 10px #00FF00;
+    @apply bg-muted;
   }
-  
   .rate-top {
-    background-color: transparent;
+    @apply bg-background border border-primary;
   }
-  
   .btn-retro {
-    padding: 0.5rem 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
+    @apply px-4 py-2 font-bold uppercase tracking-widest text-xs;
+    @apply bg-primary text-primary-foreground;
+    @apply border border-primary;
+    @apply transition-all duration-100;
     font-family: 'IBM Plex Mono', monospace;
-    background-color: transparent;
-    color: #00FF00;
-    transition: all 0.1s;
-    box-shadow: 0 0 5px #00FF00;
-    text-shadow: 0 0 5px #00FF00;
   }
-  
   .btn-retro:hover {
-    background-color: transparent;
-    color: #00FF00;
-    box-shadow: 0 0 15px #00FF00, 0 0 30px #00FF0080;
-    text-shadow: 0 0 15px #00FF00;
+    @apply bg-foreground text-background;
   }
-  
   .btn-retro-secondary {
-    padding: 0.5rem 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
+    @apply px-4 py-2 font-bold uppercase tracking-widest text-xs;
+    @apply bg-background text-foreground;
+    @apply border border-primary;
+    @apply transition-all duration-100;
     font-family: 'IBM Plex Mono', monospace;
-    background-color: transparent;
-    color: #00FF00;
-    transition: all 0.1s;
-    box-shadow: 0 0 5px #00FF0040;
-    text-shadow: 0 0 5px #00FF0040;
   }
-  
   .btn-retro-secondary:hover {
-    background-color: transparent;
-    color: #00FF00;
-    box-shadow: 0 0 15px #00FF00;
-    text-shadow: 0 0 15px #00FF00;
-  }
-  
-  /* Input styling - NO BORDERS */
-  input, textarea, select {
-    background-color: transparent !important;
-    color: #00FF00 !important;
-    border: none !important;
-    text-shadow: 0 0 5px #00FF0040;
-  }
-  
-  input::placeholder, textarea::placeholder {
-    color: #00AA00;
+    @apply bg-primary text-primary-foreground;
   }
 }
-
-  /* Python syntax highlighting */
-  .py-keyword {
-    color: #FF00FF;
-    font-weight: 600;
-  }
-  
-  .py-string {
-    color: #FF8800;
-  }
-  
-  .py-number {
-    color: #00FFFF;
-    text-shadow: 0 0 5px #00FFFF40;
-  }
-  
-  .py-comment {
-    color: #00AA00;
-    font-style: italic;
-  }
-  
-  .py-function {
-    color: #FFFF00;
-  }
-  
-  .py-class {
-    color: #00FFFF;
-    font-weight: 600;
-  }
-  
-  .py-operator {
-    color: #00FF00;
-  }
-  
-  /* Python code block styling - NO BORDER */
-  .python-code {
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 1rem;
-    font-family: 'IBM Plex Mono', monospace;
-    color: #00FF00;
-    line-height: 1.6;
-    overflow-x: auto;
-  }
-  
-  /* Line numbers */
-  .line-number {
-    display: inline-block;
-    width: 2rem;
-    text-align: right;
-    margin-right: 1rem;
-    color: #00AA00;
-    user-select: none;
-    border-right: 1px solid #003300;
-    padding-right: 1rem;
-  }
-  
-  .python-line {
-    display: flex;
-    align-items: baseline;
-  }
-
-  /* Navigation icons - no boxes */
-  .nav-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    transition: all 0.2s;
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
-  
-  .nav-icon-home {
-    color: #00FF00;
-    text-shadow: 0 0 10px #00FF00;
-  }
-  
-  .nav-icon-home:hover {
-    text-shadow: 0 0 20px #00FF00, 0 0 40px #00FF0080;
-  }
-  
-  .nav-icon-analyze {
-    color: #FF00FF;
-    text-shadow: 0 0 10px #FF00FF;
-  }
-  
-  .nav-icon-analyze:hover {
-    text-shadow: 0 0 20px #FF00FF, 0 0 40px #FF00FF80;
-  }
-  
-  .nav-icon-setup {
-    color: #00FFFF;
-    text-shadow: 0 0 10px #00FFFF;
-  }
-  
-  .nav-icon-setup:hover {
-    text-shadow: 0 0 20px #00FFFF, 0 0 40px #00FFFF80;
-  }
-  
-  /* Navigation bar styling */
-  .nav-bar {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    padding: 1rem;
-    background-color: transparent;
-    border: none;
-  }
