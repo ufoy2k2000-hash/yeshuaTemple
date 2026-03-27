@@ -37,7 +37,6 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
         <div className="grid grid-cols-5 gap-2 mb-4">
           {topFive.map((rate) => (
             <div key={rate.rank} className="border border-primary p-2 bg-background text-center">
-              <div className="text-xs font-bold text-primary mb-1">#{rate.rank}</div>
               <div className="text-sm font-bold">{rate.energeticValue}</div>
             </div>
           ))}
@@ -53,7 +52,6 @@ export default function AnalysisView({ data, onBroadcast }: AnalysisViewProps) {
         <div className="grid grid-cols-6 gap-1">
           {allRates.map((rate) => (
             <div key={rate.rank} className="border border-primary p-1 bg-background text-center text-xs">
-              <div className="font-bold text-primary">#{rate.rank}</div>
               <div className="font-bold">{rate.energeticValue}</div>
             </div>
           ))}

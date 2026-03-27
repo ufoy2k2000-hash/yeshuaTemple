@@ -58,3 +58,9 @@
 - [x] Remove rate name labels from ALL 24 RATES (keep numbers and energetic values)
 - [x] Keep BROADCAST TOP 5 button
 - [x] Test cleaned-up ANALYZE page (all 22 tests passing)
+
+
+## Remove Rank Labels from Rate Display
+- [x] Remove #1, #2, #3 labels from TOP 5 RESONATED RATES (show only energetic values)
+- [x] Remove rank labels from ALL 24 RATES (show only energetic values)
+- [x] Test updated ANALYZE page (all 22 tests passing)
