@@ -67,14 +67,19 @@ export default function Home() {
         allRates={analysisData?.rates?.map((r: any) => r.energeticValue)}
         intention={analysisData?.intention}
       />
-      {/* Header */}
-      <div className="border-b border-primary p-4">
-        <div className="flex justify-between items-center mb-2">
-          <h1 className="text-xl font-bold tracking-wider">AETHERONE PI</h1>
-          <div className="text-xs text-muted-foreground">
-            <div>ENTROPY: 40%</div>
-            <div>SOURCE: Timing-Based (Fast)</div>
-          </div>
+      {/* Header - Python Script Style */}
+      <div className="border-b border-primary p-4 python-code">
+        <div className="text-xs mb-2">
+          <div><span className="py-comment"># AetherOne Radionics Terminal</span></div>
+          <div><span className="py-comment"># Timing-Based Analysis System</span></div>
+        </div>
+        <div className="text-xl font-bold tracking-wider">
+          <span className="py-keyword">class</span> <span className="py-class">AetherOne</span>:
+        </div>
+        <div className="text-xs text-muted-foreground ml-4 mt-2">
+          <div><span className="py-string">"""Radionics Analysis Terminal"""</span></div>
+          <div><span className="py-keyword">entropy</span> = <span className="py-number">40</span>%</div>
+          <div><span className="py-keyword">source</span> = <span className="py-string">"Timing-Based (Fast)"</span></div>
         </div>
       </div>
 
@@ -82,19 +87,19 @@ export default function Home() {
       <div className="p-4 max-w-2xl mx-auto">
         {currentView === "home" && (
           <>
-            {/* New Session Section */}
+            {/* New Session Section - Python Function */}
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-3 text-xs font-bold tracking-wider">
-                <span>+</span>
-                <span>NEW SESSION</span>
+                <span className="py-keyword">def</span> <span className="py-function">new_session</span>():
               </div>
 
-              <div className="border border-primary p-4 space-y-3">
+              <div className="border border-primary p-4 space-y-3 python-code">
+                <div className="text-xs mb-2"><span className="py-comment"># Define transmission intention</span></div>
                 <input
                   type="text"
                   value={intention}
                   onChange={(e) => setIntention(e.target.value)}
-                  placeholder="ENTER INTENTION..."
+                  placeholder="intention = input('ENTER INTENTION...')"
                   className="w-full bg-background border border-primary p-2 text-xs font-mono focus:outline-none focus:bg-muted"
                 />
 
@@ -103,7 +108,7 @@ export default function Home() {
                   disabled={!intention.trim() || isAnalyzing}
                   className="btn-retro w-full"
                 >
-                  {isAnalyzing ? "ANALYZING..." : "INITIALIZE SESSION"}
+                  {isAnalyzing ? <><span className="py-function">analyze</span>(<span className="py-string">intention</span>)...</> : <><span className="py-function">analyze</span>(<span className="py-string">intention</span>)</> }
                 </button>
               </div>
             </div>

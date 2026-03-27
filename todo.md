@@ -137,3 +137,16 @@
 - [x] Update input fields for terminal appearance
 - [x] Ensure all text has proper contrast and glow
 - [ ] Test on mobile and desktop for readability
+
+
+## Python Script Document Aesthetic
+- [x] Add Python syntax highlighting CSS (keywords, strings, numbers, comments in Python colors)
+- [x] Display content as Python code with proper indentation (4 spaces)
+- [ ] Add line numbers on left side (Python style)
+- [x] Show vitality and rates as Python list/dict syntax
+- [x] Add Python-style comments (# comments in green)
+- [x] Use Python color scheme (keywords in purple, strings in orange, numbers in cyan)
+- [ ] Add `.py` file header comment with metadata
+- [x] Update buttons to look like Python function calls
+- [x] Add Python syntax highlighting to all text elements
+- [ ] Test Python script appearance on mobile and desktop

@@ -341,3 +341,65 @@
     color: #00AA00;
   }
 }
+
+  /* Python syntax highlighting */
+  .py-keyword {
+    color: #FF00FF;
+    font-weight: 600;
+  }
+  
+  .py-string {
+    color: #FF8800;
+  }
+  
+  .py-number {
+    color: #00FFFF;
+    text-shadow: 0 0 5px #00FFFF40;
+  }
+  
+  .py-comment {
+    color: #00AA00;
+    font-style: italic;
+  }
+  
+  .py-function {
+    color: #FFFF00;
+  }
+  
+  .py-class {
+    color: #00FFFF;
+    font-weight: 600;
+  }
+  
+  .py-operator {
+    color: #00FF00;
+  }
+  
+  /* Python code block styling */
+  .python-code {
+    background-color: #000000;
+    border: 1px solid #00FF00;
+    border-radius: 0;
+    padding: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: #00FF00;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  
+  /* Line numbers */
+  .line-number {
+    display: inline-block;
+    width: 2rem;
+    text-align: right;
+    margin-right: 1rem;
+    color: #00AA00;
+    user-select: none;
+    border-right: 1px solid #003300;
+    padding-right: 1rem;
+  }
+  
+  .python-line {
+    display: flex;
+    align-items: baseline;
+  }
